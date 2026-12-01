@@ -1,0 +1,664 @@
+/* ============================================
+   ПЕРЕМЕННЫЕ И БАЗОВЫЕ СТИЛИ
+   ============================================ */
+:root {
+    --bg-dark: #0A1F44;
+    --bg-light: #F4F7F9;
+    --primary: #00A3FF;
+    --text-main: #0A1F44;
+    --text-muted: #61768B;
+    --text-white: #FFFFFF;
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+
+/* ============================================
+   1. HERO СЕКЦИЯ
+   ============================================ */
+.venue-hero {
+    position: relative;
+    height: 70vh;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+.venue-hero-image {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        to top,
+        rgba(10, 31, 68, 0.95) 0%,
+        rgba(10, 31, 68, 0.55) 55%,
+        rgba(10, 31, 68, 0.15) 100%
+    );
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 30px;
+    padding-bottom: 50px;
+    color: var(--text-white);
+}
+
+.back-link {
+    align-self: flex-start;
+    color: var(--text-white);
+    font-size: 16px;
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.back-link:hover {
+    opacity: 1;
+}
+
+.hero-bottom-content {
+    margin-top: auto;
+}
+
+.hero-title {
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 28px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    max-width: 900px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-hero {
+    display: inline-block;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all var(--transition-fast);
+}
+
+.btn-hero:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   2. БЛОК С ЦИФРАМИ
+   ============================================ */
+.info-numbers {
+    background: #fff;
+    padding: 60px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.numbers-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.number-item {
+    flex: 1;
+    padding: 0 20px;
+    border-left: 1px solid #eee;
+}
+
+.number-item:first-child {
+    border-left: none;
+    padding-left: 0;
+}
+
+.number-val {
+    font-size: 56px;
+    font-weight: 800;
+    color: var(--bg-dark);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.number-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   3. ГАЛЕРЕЯ (ПРОДВИНУТЫЙ СЛАЙДЕР)
+   ============================================ */
+.venue-gallery {
+    padding: 60px 0;
+    background: var(--bg-light);
+}
+
+.gallery-slider {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    background: #000;
+}
+
+ 
+.slide-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: 
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        visibility 0.5s;
+    will-change: transform, opacity;
+    z-index: 1;
+}
+
+ 
+.slide-item.prev {
+    transform: translateX(-100%);
+    opacity: 0;
+    visibility: visible;
+    z-index: 1;
+}
+
+ 
+.slide-item.active {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+ 
+.slide-item.next {
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: visible;
+    z-index: 1;
+}
+
+ 
+.slide-item.hidden {
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 0;
+}
+
+ 
+.slide-item img {
+    width: 110%;  
+    height: 110%;
+    object-fit: cover;
+    display: block;
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+ 
+.slide-item.active img {
+    transform: translate(0, 0) scale(1);
+}
+
+ 
+.slide-item.prev img {
+    transform: translate(15%, 0) scale(1.05);
+}
+
+ 
+.slide-item.next img {
+    transform: translate(-15%, 0) scale(1.05);
+}
+
+.slide-item.hidden img {
+    transform: translate(0, 0) scale(1);
+}
+
+ 
+.gallery-controls {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(10, 31, 68, 0.85);
+    padding: 8px 18px;
+    border-radius: 50px;
+    color: var(--text-white);
+    z-index: 10;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-count {
+    font-size: 15px;
+    font-weight: 600;
+    min-width: 54px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.gallery-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-white);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    font-size: 16px;
+    outline: none;
+    padding: 0;
+}
+
+.gallery-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.08);
+}
+
+.gallery-btn:active {
+    transform: scale(0.95);
+}
+
+ 
+.gallery-slider.animating {
+    pointer-events: none;
+}
+
+ 
+@media (max-width: 992px) {
+    .gallery-slider {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-slider {
+        height: 280px;
+    }
+    .gallery-controls {
+        bottom: 14px;
+        right: 14px;
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    .gallery-count {
+        font-size: 13px;
+        min-width: 44px;
+    }
+    .gallery-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-slider {
+        height: 220px;
+        border-radius: 8px;
+    }
+}
+
+/* ============================================
+   4. ОПИСАНИЕ
+   ============================================ */
+.venue-description-section {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.description-text {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-main);
+}
+
+.description-text p {
+    margin-bottom: 20px;
+}
+
+.features-list-wrapper {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.features-list-wrapper p {
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.features-list-wrapper p::before {
+    content: "—";
+    color: var(--primary);
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+/* ============================================
+   5. КАРТА / МАРШРУТ
+   ============================================ */
+.map-section {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.section-title-map {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bg-dark);
+    margin-bottom: 30px;
+}
+
+.map-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.map-tab {
+    padding: 12px 24px;
+    background: #fff;
+    border: 1px solid #E5EBF0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.map-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.map-tab.active {
+    background: var(--primary);
+    color: var(--text-white);
+    border-color: var(--primary);
+}
+
+.map-container {
+    width: 100%;
+    height: 500px;
+    background: #E5EBF0;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    gap: 15px;
+}
+
+/* ============================================
+   6. КОНТАКТЫ
+   ============================================ */
+.contacts-section {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.contacts-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bg-dark);
+    margin-bottom: 40px;
+}
+
+.contacts-row {
+    display: flex;
+    gap: 80px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.contact-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--bg-dark);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.contact-value:hover {
+    color: var(--primary);
+}
+
+.share-block {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.share-block span {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.share-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.share-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-light);
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all var(--transition-fast);
+}
+
+.share-icons a:hover {
+    background: var(--primary);
+    color: var(--text-white);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 992px) {
+    .hero-title {
+        font-size: 48px;
+    }
+    .gallery-slider {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .numbers-grid {
+        flex-wrap: wrap;
+        gap: 30px;
+    }
+    
+    .number-item {
+        flex: 1 1 45%;
+        border-left: none;
+        padding: 0;
+        text-align: center;
+    }
+    
+    .number-val {
+        font-size: 42px;
+    }
+    
+    .gallery-slider {
+        height: 280px;
+    }
+    
+    .gallery-controls {
+        bottom: 14px;
+        right: 14px;
+        padding: 6px 12px;
+        gap: 8px;
+    }
+    
+    .gallery-count {
+        font-size: 13px;
+        min-width: 44px;
+    }
+    
+    .gallery-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 14px;
+    }
+    
+    .contacts-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .map-container {
+        height: 300px;
+    }
+    
+    .section-title-map,
+    .contacts-title {
+        font-size: 28px;
+    }
+    
+    .contact-value {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 26px;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-hero {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .number-item {
+        flex: 1 1 100%;
+    }
+    
+    .gallery-slider {
+        height: 220px;
+        border-radius: 8px;
+    }
+}
+.map-iframe-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.map-iframe-wrapper iframe {
+    display: block;
+    width: 100%;
+    min-height: 400px;
+    border: none;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .map-iframe-wrapper iframe {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .map-iframe-wrapper iframe {
+        min-height: 250px;
+    }
+}

@@ -1,0 +1,225 @@
+/* =========================================
+   СТРАНИЦА СПОРТ
+   ========================================= */
+.sport-page {
+    background: #F4F7F9;
+    padding: 40px 0 80px;
+    font-family: 'Inter', sans-serif;
+}
+
+.sport-page .page-title-block {
+    margin-bottom: 40px;
+}
+
+.sport-page .section-label {
+    color: #64758C;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.sport-page .page-title {
+    font-size: 42px;
+    color: #0A1F44;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.sport-page .venue-name {
+    color: #64758C;
+    font-size: 16px;
+    max-width: 600px;
+}
+
+ 
+.sport-block {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 80px;
+    background: #FFF;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.sport-block.reverse {
+    flex-direction: row-reverse;
+}
+
+.sport-image {
+    flex: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 350px;
+}
+
+.sport-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sport-content {
+    flex: 1;
+}
+
+.sport-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0A1F44;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.sport-subtitle {
+    font-size: 16px;
+    color: #00A3FF;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.sport-desc {
+    font-size: 15px;
+    color: #4A5568;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.sport-info {
+    margin-bottom: 24px;
+}
+
+.info-row {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.info-label {
+    color: #64758C;
+    flex-shrink: 0;
+}
+
+.info-value {
+    color: #0A1F44;
+    font-weight: 600;
+}
+
+.sport-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #0A1F44;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.contact-item:hover {
+    color: #00A3FF;
+}
+
+.contact-item svg {
+    color: #64758C;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   АДАПТИВНОСТЬ
+   ========================================= */
+
+ 
+@media (max-width: 1200px) {
+    .sport-block,
+    .sport-block.reverse {
+        gap: 30px;  
+        padding: 30px;
+    }
+    
+    .sport-image {
+        height: 300px;  
+    }
+
+    .sport-title {
+        font-size: 28px;
+    }
+}
+
+ 
+@media (max-width: 992px) {
+    .sport-page {
+        padding: 20px 0 60px;
+    }
+
+    .sport-block,
+    .sport-block.reverse {
+        flex-direction: column;  
+        align-items: stretch;  
+        gap: 24px;
+        padding: 24px;
+        margin-bottom: 40px;
+    }
+
+    .sport-image {
+        width: 100%;
+        height: 250px;  
+        order: -1;  
+    }
+
+    .sport-content {
+        width: 100%;
+    }
+
+    .sport-title {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .page-title {
+        font-size: 32px;
+    }
+}
+
+ 
+@media (max-width: 576px) {
+    .sport-block {
+        padding: 20px;
+        border-radius: 16px;  
+    }
+
+    .sport-image {
+        height: 200px;  
+    }
+
+    .sport-title {
+        font-size: 22px;
+    }
+
+    .sport-subtitle {
+        font-size: 15px;
+    }
+
+    .info-row {
+        flex-direction: column;  
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+
+    .info-label {
+        font-size: 13px;
+    }
+    
+    .contact-item {
+        font-size: 15px;  
+        padding: 8px 0;
+    }
+}

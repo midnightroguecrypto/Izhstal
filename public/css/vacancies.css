@@ -1,0 +1,372 @@
+/* =========================================
+   СТРАНИЦА ВАКАНСИЙ
+   ========================================= */
+.vacancies-page {
+    background: #F4F7F9;
+    padding: 40px 0 80px;
+    font-family: 'Inter', sans-serif;
+}
+
+.vacancies-page .page-title-block {
+    margin-bottom: 30px;
+}
+
+.vacancies-page .section-label {
+    color: #64758C;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.vacancies-page .page-title {
+    font-size: 42px;
+    color: #0A1F44;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.vacancies-page .venue-name {
+    color: #64758C;
+    font-size: 16px;
+    max-width: 600px;
+}
+
+/* =========================================
+   ПЛАКАТ
+   ========================================= */
+.vacancy-hero {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 40px;  
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    
+}
+
+.vacancy-hero img {
+    width: 100%;
+    height: auto;  
+    display: block;
+}
+/* =========================================
+   СПИСОК ВАКАНСИЙ (АККОРДЕОН)
+   ========================================= */
+.vacancies-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 50px;
+}
+
+ 
+.vacancy-card {
+    background: #FFF;
+    border: 1px solid #E5EBF0;
+    border-radius: 16px;
+    padding: 24px 30px;
+    transition: box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.vacancy-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+ 
+.vacancy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.vacancy-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vacancy-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0A1F44;
+    margin: 0;
+}
+
+.vacancy-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+    color: #64758C;
+}
+
+.vacancy-salary {
+    font-size: 18px;
+    font-weight: 700;
+    color: #00A3FF;
+    white-space: nowrap;
+}
+
+ 
+.vacancy-body {
+    display: none;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #F0F4F8;
+    cursor: default;
+}
+
+ 
+.vacancy-card.open .vacancy-body {
+    display: block;
+}
+
+ 
+.vacancy-section {
+    margin-bottom: 20px;
+}
+
+.vacancy-section h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0A1F44;
+    margin-bottom: 8px;
+}
+
+.vacancy-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.vacancy-section li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.vacancy-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #00A3FF;
+    font-weight: bold;
+}
+
+ 
+.vacancy-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 20px;
+    border-top: 1px solid #F0F4F8;
+}
+
+.vacancy-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: #64758C;
+}
+
+.vacancy-contact a {
+    color: #0A1F44;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.vacancy-contact a:hover {
+    color: #00A3FF;
+}
+
+.btn-apply {
+    background: #00A3FF;
+    color: #FFF;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-apply:hover {
+    background: #0088D1;
+}
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО (КАРУСЕЛЬ)
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 31, 68, 0.7);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #FFF;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    transform: translateY(40px) scale(0.9);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #64758C;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #0A1F44;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0A1F44;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0A1F44;
+}
+
+.form-group .required {
+    color: #E94E77;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #E5EBF0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #00A3FF;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox-group input {
+    width: auto;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: 400;
+    font-size: 12px;
+    color: #64758C;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: #0A1F44;
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background: #1a3a5a;
+}
+
+/* =========================================
+   АДАПТИВ
+   ========================================= */
+@media (max-width: 768px) {
+    .vacancy-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .vacancy-title {
+        font-size: 18px;
+    }
+    
+    .vacancy-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .btn-apply {
+        width: 100%;
+    }
+    
+    .page-title {
+        font-size: 28px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        max-width: 95%;
+    }
+}

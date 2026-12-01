@@ -1,0 +1,294 @@
+.stay-informed-page {
+    background: #F4F7F9;
+    padding: 40px 0 80px;
+    font-family: 'Inter', sans-serif;
+}
+
+.page-title-block {
+    margin-bottom: 40px;
+}
+
+.section-label {
+    color: #64758C;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.page-title {
+    font-size: 42px;
+    color: #0A1F44;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.info-section {
+    margin-bottom: 60px;
+    scroll-margin-top: 100px;
+}
+
+.section-subtitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0A1F44;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #00A3FF;
+    display: inline-block;
+}
+
+ 
+.events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.event-item {
+    display: flex;
+    gap: 24px;
+    background: #FFF;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #00A3FF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.event-date {
+    font-weight: 700;
+    color: #00A3FF;
+    min-width: 160px;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.event-time {
+    font-size: 13px;
+    color: #64758C;
+    font-weight: 500;
+}
+
+.event-info h3 {
+    font-size: 18px;
+    color: #0A1F44;
+    margin-bottom: 4px;
+}
+
+.event-info p {
+    font-size: 14px;
+    color: #64758C;
+    line-height: 1.5;
+}
+
+ 
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.news-card {
+    background: #FFF;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E5EBF0;
+    transition: box-shadow 0.2s;
+}
+
+.news-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.news-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.news-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #64758C;
+    margin-bottom: 8px;
+}
+
+.news-card h3 {
+    font-size: 18px;
+    color: #0A1F44;
+    margin-bottom: 8px;
+}
+
+.news-card p {
+    font-size: 14px;
+    color: #4A5568;
+    line-height: 1.5;
+}
+
+ 
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: #E5EBF0;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+ 
+@media (max-width: 992px) {
+    .news-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .news-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .event-item { flex-direction: column; gap: 8px; }
+    .page-title { font-size: 28px; }
+}
+.event-venue {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64758C;
+    margin: 4px 0 8px 0;
+}
+
+.event-venue svg {
+    color: #00A3FF;
+    flex-shrink: 0;
+}
+/* =========================================
+   ЦВЕТА КАРТОЧЕК ПО ТИПУ СОБЫТИЯ
+   ========================================= */
+
+ 
+.event-item.event-type-blue {
+    border-left-color: #00C853;
+    background: #F1F8E9;
+}
+
+ 
+.event-item.event-type-cyan {
+    border-left-color: #00BCD4;
+    background: #E0F7FA;
+}
+
+ 
+.event-item.event-type-green {
+    border-left-color: #000000;
+    background: #F5F5F5;
+}
+
+ 
+.event-item.event-type-gray {
+    border-left-color: #757575;
+    background: #F5F5F5;
+}
+
+ 
+.event-item.event-type-orange {
+    border-left-color: #0000FF;
+    background: #E3F2FD;
+}
+
+ 
+.event-item.event-type-purple {
+    border-left-color: #FF0000;
+    background: #FFEBEE;
+}
+
+ 
+.event-item.event-type-purple-light {
+    border-left-color: #FF00FF;
+    background: #FCE4EC;
+}
+
+ 
+.event-item.event-type-yellow {
+    border-left-color: #FFEB3B;
+    background: #FFFDE7;
+}
+/* =========================================
+   ЛЕГЕНДА ЦВЕТОВ
+   ========================================= */
+.event-legend {
+
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+}
+
+.legend-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0A1F44;
+    margin-bottom: 16px;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0A1F44;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #F4F7F9;
+    border: 1px solid #E5EBF0;
+}
+
+
+ 
+.legend-green::before { background: #00C853; }
+.legend-cyan::before { background: #00BCD4; }
+.legend-dark::before { background: #000000; }
+.legend-gray::before { background: #757575; }
+.legend-blue::before { background: #0000FF; }
+.legend-red::before { background: #FF0000; }
+.legend-pink::before { background: #FF00FF; }
+.legend-yellow::before { background: #FFEB3B; }
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 6px;
+    vertical-align: middle;
+}

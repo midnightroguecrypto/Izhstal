@@ -1,0 +1,382 @@
+ 
+.stats-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    padding: 60px 0;
+    color: white;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.stat-card {
+    padding: 20px;
+}
+
+.stat-icon {
+    margin-bottom: 15px;
+    opacity: 0.95;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+ 
+.sports-section {
+    padding: 80px 0;
+    background: #f9fafb;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 18px;
+    color: #6b7280;
+}
+
+.sports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.sport-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid #f3f4f6;
+}
+
+.sport-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border-color: #3b82f6;
+}
+
+.sport-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: #1e40af;
+    transition: all 0.3s;
+}
+
+.sport-card:hover .sport-icon {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    transform: scale(1.05);
+}
+
+.sport-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.sport-desc {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.sport-link {
+    color: #3b82f6;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.sport-card:hover .sport-link {
+    color: #1e40af;
+}
+
+ 
+.why-us-section {
+    padding: 80px 0;
+    background: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    padding: 30px;
+    border-radius: 12px;
+    background: #f9fafb;
+    transition: all 0.3s;
+    border: 1px solid #f3f4f6;
+}
+
+.feature-card:hover {
+    background: #f3f4f6;
+    transform: translateY(-3px);
+    border-color: #e5e7eb;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: #dbeafe;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: #3b82f6;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.feature-card p {
+    font-size: 15px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+ 
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.cta-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.cta-text {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 35px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: white;
+    color: #1e3a8a;
+}
+
+.btn-primary:hover {
+    background: #f3f4f6;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: #1e3a8a;
+}
+
+ 
+.partners-section {
+    padding: 60px 0;
+    background: #f9fafb;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    align-items: center;
+}
+
+.partner-logo {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    color: #6b7280;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    border: 1px solid #f3f4f6;
+}
+
+.partner-logo:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+    border-color: #e5e7eb;
+}
+
+ 
+@media (max-width: 768px) {
+    .stats-grid,
+    .sports-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title,
+    .cta-title {
+        font-size: 28px;
+    }
+
+    .stat-number {
+        font-size: 36px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-large {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .sport-icon {
+        width: 60px;
+        height: 60px;
+    }
+}
+ 
+.partners-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    align-items: stretch;
+}
+
+.partner-logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f9fafb;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    border: 1px solid #f3f4f6;
+    height: 100%;
+}
+
+.partner-logo-wrapper:hover {
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    border-color: #dbeafe;
+}
+
+.partner-img {
+    width: 100%;
+    max-width: 120px;
+    height: 60px;
+    object-fit: contain;
+     
+    filter: grayscale(100%) opacity(0.6);
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+}
+
+.partner-logo-wrapper:hover .partner-img {
+     
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.05);
+}
+
+.partner-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    text-align: center;
+    transition: color 0.3s ease;
+}
+
+.partner-logo-wrapper:hover .partner-name {
+    color: #1e40af;
+}
+
+@media (max-width: 768px) {
+    .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .partner-logo-wrapper {
+        padding: 20px 15px;
+    }
+    
+    .partner-img {
+        max-width: 90px;
+        height: 45px;
+    }
+}
