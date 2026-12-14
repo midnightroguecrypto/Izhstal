@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (newWrapper && currentWrapper) {
                 currentWrapper.replaceWith(newWrapper);
                 window.history.pushState({}, '', url);
+                fitEventBlocks(newWrapper);
             }
         })
         .catch(error => {
@@ -176,5 +177,29 @@ document.addEventListener('DOMContentLoaded', function() {
             loadEvents({ venue_id: e.target.value, date: currentDate });
         }
     });
+
+    // События в сетке расписания: если блок короткий и строки
+    // (время, название, тренер/группа/разряд) не влезают целиком —
+    // скрываем их начиная с нижних, чтобы текст не обрезался пополам
+    function fitEventBlocks(scope) {
+        (scope || document).querySelectorAll('.event-block').forEach(function (block) {
+            const children = Array.from(block.children).filter(function (el) {
+                return !el.classList.contains('event-delete-btn');
+            });
+            children.forEach(function (el) { el.style.display = ''; });
+
+            let i = children.length - 1;
+            while (i >= 0 && block.scrollHeight > block.clientHeight + 1) {
+                children[i].style.display = 'none';
+                i--;
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { fitEventBlocks(); });
+    } else {
+        fitEventBlocks();
+    }
 
 

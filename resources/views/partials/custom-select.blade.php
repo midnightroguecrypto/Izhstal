@@ -14,9 +14,9 @@
 
     <div class="custom-select-menu">
         @foreach($options as $value => $label)
-            <a href="#" class="custom-select-item {{ $value == $selected ? 'active' : '' }}" data-value="{{ $value }}">
-                {{ $label }}
-            </a>
+     <a href="#" class="custom-select-item {{ $value == $selected ? 'active' : '' }}" data-value="{{ $value }}">
+    {{ $label }}
+</a>
         @endforeach
     </div>
 </div>

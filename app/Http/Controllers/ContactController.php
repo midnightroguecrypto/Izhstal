@@ -13,32 +13,41 @@ class ContactController extends Controller
     }
 
      
-    public function send(Request $request)
-    {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'contact' => ['required', function ($attribute, $value, $fail) {
-                if (filter_var($value, FILTER_VALIDATE_EMAIL)) return;
-                $digits = preg_replace('/\D/', '', $value);
-                if (strlen($digits) !== 11 || !str_starts_with($digits, '7')) {
-                    $fail('Введите корректный телефон (11 цифр) или email.');
-                }
-            }],
-            'subject' => 'required|string',
-            'message' => 'required|string',
-        ]);
+public function send(Request $request)
+{
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'contact' => ['required', function ($attribute, $value, $fail) {
+            if (filter_var($value, FILTER_VALIDATE_EMAIL)) return;
+            $digits = preg_replace('/\D/', '', $value);
+            if (strlen($digits) !== 11 || !str_starts_with($digits, '7')) {
+                $fail('Введите корректный телефон (11 цифр) или email.');
+            }
+        }],
+        'subject' => 'required|string',
+        'message' => 'required|string',
+    ]);
 
-        ContactMessage::create([
-            'name' => $request->name,
-            'contact' => $request->contact,
-            'subject' => $request->subject,
-            'message' => $request->message,
-        ]);
+    // ПРОВЕРКА НА СПАМ: если такой же телефон/email отправлял заявку за последние 5 минут — блокируем
+    $recent = ContactMessage::where('contact', $request->contact)
+        ->where('created_at', '>', now()->subMinutes(5))
+        ->exists();
 
-        return back()->with('success', 'Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+    if ($recent) {
+        return back()->withErrors(['contact' => 'Вы уже отправляли заявку. Попробуйте через 5 минут.'])->withInput();
     }
 
-     
+    ContactMessage::create([
+        'name' => $request->name,
+        'contact' => $request->contact,
+        'subject' => $request->subject,
+        'message' => $request->message,
+        'status' => 'new',
+    ]);
+
+    return back()->with('success', 'Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+}
+
 public function sendBooking(Request $request)
 {
     $request->validate([
@@ -66,6 +75,7 @@ public function sendBooking(Request $request)
         'contact' => $request->contact,
         'subject' => 'Аренда зала',
         'message' => $finalMessage,
+        'status' => 'new', // <--- ДОБАВЛЕНО: новая заявка
     ]);
 
     return back()->with('success', 'Заявка на бронирование отправлена!');

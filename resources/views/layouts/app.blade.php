@@ -118,18 +118,19 @@
             <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
     </a>
-    <div class="dropdown-menu" style="min-width: 320px;">
+    <div class="dropdown-menu" style="min-width: 380px;">
         <a href="{{ route('figure-skating') }}#osnovnye">Основные сведения</a>
-        <a href="{{ route('figure-skating') }}#struktura">Структура и органы управления</a>
+        <a href="{{ route('figure-skating') }}#struktura">Структура и органы управления образовательной организацией</a>
         <a href="{{ route('figure-skating') }}#documents">Документы</a>
         <a href="{{ route('figure-skating') }}#obrazovanie">Образование</a>
-        <a href="{{ route('figure-skating') }}#rukovodstvo">Руководство</a>
-        <a href="{{ route('figure-skating') }}#pedagogi">Педагогический состав</a>
-        <a href="{{ route('figure-skating') }}#mto">Материально-техническое обеспечение и доступная среда</a>
+        <a href="{{ route('figure-skating') }}#standarty">Образовательные стандарты</a>
+        <a href="{{ route('figure-skating') }}#rukovodstvo">Руководство. Педагогический (научно-педагогический) состав</a>
+        <a href="{{ route('figure-skating') }}#mto">Материально-техническое обеспечение и оснащенность образовательного процесса</a>
+        <a href="{{ route('figure-skating') }}#stipendii">Стипендии и меры поддержки обучающихся</a>
         <a href="{{ route('figure-skating') }}#platnye">Платные образовательные услуги</a>
         <a href="{{ route('figure-skating') }}#fhd">Финансово-хозяйственная деятельность</a>
-        <a href="{{ route('figure-skating') }}#vakansii">Вакантные места для приема (перевода)</a>
-        <a href="{{ route('figure-skating') }}#stipendii">Стипендии и меры поддержки</a>
+        <a href="{{ route('figure-skating') }}#vakansii">Вакантные места для приема (перевода) обучающихся</a>
+        <a href="{{ route('figure-skating') }}#dostupnaya-sreda">Доступная среда</a>
         <a href="{{ route('figure-skating') }}#mezhdunarodnoe">Международное сотрудничество</a>
         <a href="{{ route('figure-skating') }}#pitanie">Организация питания</a>
     </div>
@@ -207,13 +208,14 @@
         <a href="{{ route('figure-skating') }}#struktura">Структура и органы управления</a>
         <a href="{{ route('figure-skating') }}#documents">Документы</a>
         <a href="{{ route('figure-skating') }}#obrazovanie">Образование</a>
-        <a href="{{ route('figure-skating') }}#rukovodstvo">Руководство</a>
-        <a href="{{ route('figure-skating') }}#pedagogi">Педагогический состав</a>
+        <a href="{{ route('figure-skating') }}#standarty">Образовательные стандарты</a>
+        <a href="{{ route('figure-skating') }}#rukovodstvo">Руководство. Педагогический состав</a>
         <a href="{{ route('figure-skating') }}#mto">Материально-техническое обеспечение</a>
+        <a href="{{ route('figure-skating') }}#stipendii">Стипендии и меры поддержки</a>
         <a href="{{ route('figure-skating') }}#platnye">Платные образовательные услуги</a>
         <a href="{{ route('figure-skating') }}#fhd">Финансово-хозяйственная деятельность</a>
         <a href="{{ route('figure-skating') }}#vakansii">Вакантные места</a>
-        <a href="{{ route('figure-skating') }}#stipendii">Стипендии и меры поддержки</a>
+        <a href="{{ route('figure-skating') }}#dostupnaya-sreda">Доступная среда</a>
         <a href="{{ route('figure-skating') }}#mezhdunarodnoe">Международное сотрудничество</a>
         <a href="{{ route('figure-skating') }}#pitanie">Организация питания</a>
     </div>
@@ -310,12 +312,19 @@
         </a>
         <div class="mobile-submenu">
             <a href="{{ route('figure-skating') }}#osnovnye" class="mobile-subitem">Основные сведения</a>
-            <a href="{{ route('figure-skating') }}#struktura" class="mobile-subitem">Структура и органы управления</a>
+            <a href="{{ route('figure-skating') }}#struktura" class="mobile-subitem">Структура и органы управления образовательной организацией</a>
             <a href="{{ route('figure-skating') }}#documents" class="mobile-subitem">Документы</a>
             <a href="{{ route('figure-skating') }}#obrazovanie" class="mobile-subitem">Образование</a>
-            <a href="{{ route('figure-skating') }}#rukovodstvo" class="mobile-subitem">Руководство</a>
-            <a href="{{ route('figure-skating') }}#pedagogi" class="mobile-subitem">Педагогический состав</a>
-            <a href="{{ route('figure-skating') }}#mto" class="mobile-subitem">МТО и доступная среда</a>
+            <a href="{{ route('figure-skating') }}#standarty" class="mobile-subitem">Образовательные стандарты</a>
+            <a href="{{ route('figure-skating') }}#rukovodstvo" class="mobile-subitem">Руководство. Педагогический (научно-педагогический) состав</a>
+            <a href="{{ route('figure-skating') }}#mto" class="mobile-subitem">Материально-техническое обеспечение и оснащенность образовательного процесса</a>
+            <a href="{{ route('figure-skating') }}#stipendii" class="mobile-subitem">Стипендии и меры поддержки обучающихся</a>
+            <a href="{{ route('figure-skating') }}#platnye" class="mobile-subitem">Платные образовательные услуги</a>
+            <a href="{{ route('figure-skating') }}#fhd" class="mobile-subitem">Финансово-хозяйственная деятельность</a>
+            <a href="{{ route('figure-skating') }}#vakansii" class="mobile-subitem">Вакантные места для приема (перевода) обучающихся</a>
+            <a href="{{ route('figure-skating') }}#dostupnaya-sreda" class="mobile-subitem">Доступная среда</a>
+            <a href="{{ route('figure-skating') }}#mezhdunarodnoe" class="mobile-subitem">Международное сотрудничество</a>
+            <a href="{{ route('figure-skating') }}#pitanie" class="mobile-subitem">Организация питания</a>
         </div>
     </div>
 

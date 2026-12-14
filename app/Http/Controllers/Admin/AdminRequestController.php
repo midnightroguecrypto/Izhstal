@@ -8,32 +8,30 @@ use Illuminate\Http\Request;
 
 class AdminRequestController extends Controller
 {
-    public function index(Request $request)
-    {
-        $status = $request->input('status', 'all');
-        $subject = $request->input('subject', 'all');  
-        
-         
-        $query = ContactMessage::orderBy('created_at', 'desc');
-        
-         
-        if ($status !== 'all') {
-            $query->where('status', $status);
-        }
-        
-         
-        if ($subject !== 'all') {
-            $query->where('subject', $subject);
-        }
-        
-        $requests = $query->paginate(20)->appends($request->query());
-        
-         
-        $subjects = ContactMessage::select('subject')->distinct()->pluck('subject');
-        
-        return view('admin.requests', compact('requests', 'status', 'subject', 'subjects'));
+public function index(Request $request)
+{
+    $status = $request->input('status', 'all');
+    $subject = $request->input('subject', 'all');
+    
+    $query = ContactMessage::orderBy('created_at', 'desc');
+    
+    // Фильтр по статусу (теперь есть 'new')
+    if ($status !== 'all') {
+        $query->where('status', $status);
     }
     
+    // Фильтр по теме (исключаем "Все типы обращений" из базы)
+    if ($subject !== 'all' && $subject !== 'Все типы обращений') {
+        $query->where('subject', $subject);
+    }
+    
+    $requests = $query->paginate(20)->appends($request->query());
+    
+    // Для селекта тем
+    $subjects = ContactMessage::select('subject')->distinct()->pluck('subject');
+    
+    return view('admin.requests', compact('requests', 'status', 'subject', 'subjects'));
+}
     public function updateStatus(Request $request, ContactMessage $requestModel)
     {
         $validated = $request->validate([

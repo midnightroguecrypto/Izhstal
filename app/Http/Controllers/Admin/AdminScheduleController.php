@@ -11,35 +11,102 @@ use Carbon\Carbon;
 
 class AdminScheduleController extends Controller
 {
-    public function index(Request $request)
-    {
-        $selectedDate = $request->input('date', now()->toDateString());
-        $date = Carbon::parse($selectedDate);
+   public function index(Request $request)
+{
+    $venues = Venue::orderBy('name')->get();
+    $selectedVenueId = $request->input('venue_id', $venues->first()?->id);
 
-        $venues = Venue::orderBy('name')->get();
-        $selectedVenueId = $request->input('venue_id', $venues->first()?->id);
+    $selectedDate = $request->input('date', now()->toDateString());
+    $view = $request->input('view', 'week');
 
-        $dailyEvents = Event::where('event_date', $selectedDate)
-            ->where('venue_id', $selectedVenueId)
-            ->with('category')
-            ->orderBy('start_time')
-            ->get();
+    $date = Carbon::parse($selectedDate);
 
-        $startOfMonth = $date->copy()->startOfMonth()->toDateString();
-        $endOfMonth = $date->copy()->endOfMonth()->toDateString();
-
-        $monthEvents = Event::where('venue_id', $selectedVenueId)
-            ->whereBetween('event_date', [$startOfMonth, $endOfMonth])
-            ->get();
-
-        $categories = EventCategory::orderBy('name')->get();
-
-        return view('admin.schedule', compact(
-            'venues', 'selectedVenueId', 'selectedDate',
-            'dailyEvents', 'monthEvents', 'date', 'categories'
-        ));
+    if ($view === 'day') {
+        $startOfPeriod = $date->copy()->startOfDay();
+        $endOfPeriod   = $date->copy()->endOfDay();
+    } elseif ($view === 'month') {
+        $startOfPeriod = $date->copy()->startOfMonth();
+        $endOfPeriod   = $date->copy()->endOfMonth();
+    } else {
+        $startOfPeriod = $date->copy()->startOfWeek(Carbon::MONDAY);
+        $endOfPeriod   = $date->copy()->endOfWeek(Carbon::SUNDAY);
     }
 
+    $events = Event::with('category')
+        ->where('venue_id', $selectedVenueId)
+        ->whereBetween('event_date', [$startOfPeriod->toDateString(), $endOfPeriod->toDateString()])
+        ->orderBy('start_time')
+        ->get();
+
+    $eventsByDay = $events->groupBy(function ($event) {
+        return Carbon::parse($event->event_date)->toDateString();
+    });
+
+    $categories = EventCategory::orderBy('name')->get();
+
+    // Для режима "месяц"
+    $weeks = [];
+    if ($view === 'month') {
+        $startOfCalendar = $startOfPeriod->copy()->startOfWeek(Carbon::MONDAY);
+        $endOfCalendar   = $endOfPeriod->copy()->endOfWeek(Carbon::SUNDAY);
+        $current = $startOfCalendar->copy();
+        while ($current <= $endOfCalendar) {
+            $week = [];
+            for ($i = 0; $i < 7; $i++) {
+                $day = $current->copy();
+                $week[] = [
+                    'date' => $day->toDateString(),
+                    'day' => $day->format('d'),
+                    'name' => $day->translatedFormat('D'),
+                    'isToday' => $day->isToday(),
+                    'isCurrentMonth' => $day->month === $date->month,
+                ];
+                $current->addDay();
+            }
+            $weeks[] = $week;
+        }
+    }
+
+    // Для режима "день/неделя"
+    $days = [];
+    if ($view === 'day') {
+        $days[] = [
+            'date' => $date->toDateString(),
+            'name' => $date->translatedFormat('D'),
+            'day' => $date->format('d'),
+            'month' => $date->translatedFormat('M'),
+            'isToday' => $date->isToday(),
+        ];
+    } elseif ($view === 'week') {
+        for ($i = 0; $i < 7; $i++) {
+            $day = $startOfPeriod->copy()->addDays($i);
+            $days[] = [
+                'date' => $day->toDateString(),
+                'name' => $day->translatedFormat('D'),
+                'day' => $day->format('d'),
+                'month' => $day->translatedFormat('M'),
+                'isToday' => $day->isToday(),
+            ];
+        }
+    }
+
+    // Для сайдбара/календаря (если оставляете старую часть)
+    $dailyEvents = $events->filter(function ($e) use ($selectedDate) {
+        return Carbon::parse($e->event_date)->toDateString() === $selectedDate;
+    })->values();
+
+    $monthEvents = $events->filter(function ($e) use ($date) {
+        return Carbon::parse($e->event_date)->month === $date->month
+            && Carbon::parse($e->event_date)->year === $date->year;
+    })->values();
+
+    return view('admin.schedule', compact(
+        'venues', 'selectedVenueId', 'selectedDate', 'view',
+        'days', 'weeks', 'eventsByDay', 'categories',
+        'startOfPeriod', 'endOfPeriod',
+        'dailyEvents', 'monthEvents', 'date'
+    ));
+}
     public function storeSlot(Request $request)
     {
         $validated = $request->validate([
@@ -129,6 +196,11 @@ class AdminScheduleController extends Controller
     public function destroySlot(Event $event)
     {
         $event->delete();
+
+        if (request()->ajax() || request()->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
+
         return back()->with('success', 'Слот удалён');
     }
     public function toggleDay(Request $request)

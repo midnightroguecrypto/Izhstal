@@ -3,11 +3,10 @@
 @section('title', 'Расписание')
 
 @section('content')
+<link rel="stylesheet" href="{{ asset('css/schedule-page.css') }}">
 <div class="page-header">
     <h1 class="page-title">Управление расписанием</h1>
 </div>
-
-
 
 @if(session('error'))
     <div class="alert alert-error" style="background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #fca5a5;">
@@ -21,133 +20,160 @@
     </div>
 @endif
 
+{{-- ================= УПРАВЛЕНИЕ ПЕРИОДОМ / ОБЪЕКТОМ / ВИДОМ ================= --}}
 <div class="schedule-controls">
-<form method="GET" style="display: contents;">
-    <input type="hidden" name="date" value="{{ $selectedDate }}">
-    
-    @include('partials.custom-select', [
-        'name' => 'venue_id',
-        'options' => $venues->pluck('name', 'id')->toArray(),
-        'selected' => $selectedVenueId,
-        'placeholder' => 'Выберите объект'
-    ])
-</form>
+    <form method="GET" style="display: contents;">
+        <input type="hidden" name="view" value="{{ $view }}">
+        <input type="hidden" name="date" value="{{ $selectedDate }}">
+
+        @include('partials.custom-select', [
+            'name' => 'venue_id',
+            'options' => $venues->pluck('name', 'id')->toArray(),
+            'selected' => $selectedVenueId,
+            'placeholder' => 'Выберите объект'
+        ])
+    </form>
 
     <div class="week-nav">
-        <button onclick="changeDate(-1)">← Предыдущий день</button>
-        <span class="current-label">{{ \Carbon\Carbon::parse($selectedDate)->translatedFormat('d F Y') }}</span>
-        <button onclick="changeDate(1)">Следующий день →</button>
-        <button class="btn-today" onclick="goToday()">Сегодня</button>
+        @php
+            if ($view === 'day') {
+                $prevDate = $startOfPeriod->copy()->subDay()->toDateString();
+                $nextDate = $startOfPeriod->copy()->addDay()->toDateString();
+            } elseif ($view === 'month') {
+                $prevDate = $startOfPeriod->copy()->subMonth()->toDateString();
+                $nextDate = $startOfPeriod->copy()->addMonth()->toDateString();
+            } else {
+                $prevDate = $startOfPeriod->copy()->subWeek()->toDateString();
+                $nextDate = $startOfPeriod->copy()->addWeek()->toDateString();
+            }
+        @endphp
+
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => $prevDate, 'view' => $view]) }}"
+           class="btn btn-secondary">← Назад</a>
+        <label class="date-picker-label current-label" title="Выбрать дату">
+            <span class="date-picker-text">
+                @if($view === 'day')
+                    {{ $startOfPeriod->format('d') }} {{ $startOfPeriod->translatedFormat('M Y') }}
+                @elseif($view === 'month')
+                    {{ $startOfPeriod->translatedFormat('F Y') }}
+                @else
+                    {{ $startOfPeriod->format('d') }} – {{ $endOfPeriod->format('d') }} {{ $endOfPeriod->translatedFormat('M Y') }}
+                @endif
+            </span>
+            <svg class="date-picker-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <input type="date" class="date-picker-input" value="{{ $selectedDate }}" aria-label="Выбрать дату">
+        </label>
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => $nextDate, 'view' => $view]) }}"
+           class="btn btn-secondary">Вперёд →</a>
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => now()->toDateString(), 'view' => $view]) }}"
+           class="btn btn-today">Сегодня</a>
+    </div>
+
+    <div class="view-switcher">
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => $selectedDate, 'view' => 'day']) }}"
+           class="view-btn {{ $view === 'day' ? 'active' : '' }}">День</a>
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => $selectedDate, 'view' => 'week']) }}"
+           class="view-btn {{ $view === 'week' ? 'active' : '' }}">Неделя</a>
+        <a href="{{ route('admin.schedule.index', ['venue_id' => $selectedVenueId, 'date' => $selectedDate, 'view' => 'month']) }}"
+           class="view-btn {{ $view === 'month' ? 'active' : '' }}">Месяц</a>
     </div>
 </div>
 
-<div class="schedule-layout">
-    <div class="schedule-main">
-<div class="schedule-header">
-    <h2 class="schedule-title">Календарь</h2>
-    <div style="display: flex; gap: 12px; align-items: center;">
-         
-        <form method="POST" action="{{ route('admin.schedule.day.toggle', ['date' => $selectedDate, 'venue_id' => $selectedVenueId]) }}" style="display: inline;">
-            @csrf
-            @php
-                 
-                $isDayBooked = $dailyEvents->count() > 0 && $dailyEvents->every(fn($e) => $e->status === 'booked');
-            @endphp
-            <button type="submit" class="btn {{ $isDayBooked ? 'btn-danger' : 'btn-secondary' }}" title="{{ $isDayBooked ? 'Разблокировать день' : 'Заблокировать день' }}">
-                {{ $isDayBooked ? '🔓 Разблокировать день' : '🔒 Заблокировать день' }}
-            </button>
-        </form>
-
-         
-        <button class="btn btn-primary" onclick="openAddModal('{{ $selectedDate }}')">+ Добавить событие</button>
-    </div>
-</div>
-
-        <div class="calendar-wrapper">
-            <div class="calendar-nav">
-                <button class="cal-arrow" onclick="changeMonth(-1)">‹</button>
-                <span>{{ $date->translatedFormat('F, Y') }}</span>
-                <button class="cal-arrow" onclick="changeMonth(1)">›</button>
-            </div>
-
-            <div class="calendar-grid">
-                @foreach(['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'] as $d)
-                    <div class="cal-day-name">{{ $d }}</div>
+{{-- ================= СЕТКА РАСПИСАНИЯ ================= --}}
+@if($view === 'month')
+    <div class="month-grid-wrapper">
+        <div class="month-grid">
+            <div class="month-header">
+                @foreach(['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] as $dayName)
+                    <div class="month-day-name">{{ $dayName }}</div>
                 @endforeach
-
-                @php
-                    $startOfMonth = $date->copy()->startOfMonth();
-                    $endOfMonth = $date->copy()->endOfMonth();
-                    $startDayOfWeek = $startOfMonth->dayOfWeekIso;
-                    $daysInMonth = $endOfMonth->day;
-                @endphp
-
-                @for($i = 1; $i < $startDayOfWeek; $i++)
-                    <div class="cal-date empty"></div>
-                @endfor
-
-                @for($day = 1; $day <= $daysInMonth; $day++)
-                    @php
-                        $currentDate = $date->copy()->day($day)->toDateString();
-                         
-                        $dayEvents = $monthEvents->filter(function($event) use ($currentDate) {
-                            return \Carbon\Carbon::parse($event->event_date)->toDateString() === $currentDate;
-                        });
-                        $hasEvents = $dayEvents->count() > 0;
-                        $isToday = $date->copy()->day($day)->isToday();
-
-                        $classes = 'cal-date';
-                        if ($currentDate === $selectedDate) $classes .= ' active-blue';
-                        elseif ($hasEvents) $classes .= ' has-events';
-                        if ($isToday) $classes .= ' today';
-                    @endphp
-
-                    <div class="{{ $classes }}" onclick="selectDate('{{ $currentDate }}')">
-                        {{ $day }}
-                        <button class="add-btn" onclick="event.stopPropagation(); openAddModal('{{ $currentDate }}')">+</button>
-                    </div>
-                @endfor
             </div>
+
+            @foreach($weeks as $week)
+                <div class="month-week">
+                    @foreach($week as $day)
+                        <div class="month-day {{ !$day['isCurrentMonth'] ? 'other-month' : '' }} {{ $day['isToday'] ? 'today' : '' }}"
+                             onclick="openAddModal('{{ $day['date'] }}')">
+                            <span class="month-day-plus" aria-hidden="true">+</span>
+                            <div class="month-day-number">{{ $day['day'] }}</div>
+                            <div class="month-day-events">
+                                @if(isset($eventsByDay[$day['date']]))
+                                    @foreach($eventsByDay[$day['date']] as $event)
+                                        <div class="month-event"
+                                             style="background: {{ $event->category?->color ?? '#ccc' }};"
+                                             onclick="event.stopPropagation(); editEvent({{ $event->id }})">
+                                            <span class="month-event-time">{{ $event->isAllDay() ? 'Весь день' : substr($event->start_time, 0, 5) }}</span>
+                                            <span class="month-event-title">{{ $event->title }}</span>
+                                        </div>
+                                    @endforeach
+                                @endif
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endforeach
         </div>
     </div>
+@else
+    <div class="schedule-grid-wrapper">
+        <div class="schedule-grid {{ $view === 'day' ? 'day-view' : '' }}">
+            <div class="grid-header">
+                <div class="time-col-header">Время</div>
+                @if($view === 'day')
+                    <div class="day-col-header {{ $days[0]['isToday'] ? 'today' : '' }}">
+                        {{ $days[0]['name'] }}, {{ $days[0]['day'] }} {{ $days[0]['month'] }}
+                    </div>
+                @else
+                    @foreach($days as $day)
+                        <div class="day-col-header {{ $day['isToday'] ? 'today' : '' }}">
+                            {{ $day['name'] }}, {{ $day['day'] }} {{ $day['month'] }}
+                        </div>
+                    @endforeach
+                @endif
+            </div>
 
-    <div class="events-sidebar">
-        <div class="sidebar-date">{{ $date->translatedFormat('d F Y') }}</div>
+            @for($hour = 6; $hour <= 23; $hour++)
+                <div class="grid-row">
+                    <div class="time-col">{{ sprintf('%02d:00', $hour) }}</div>
 
-        @forelse($dailyEvents as $event)
-<div class="event-card" style="border-left-color: {{ $event->category?->color ?? '#6b7280' }};" onclick="editEvent({{ $event->id }})">
-<div class="event-actions">
-     
-    <button class="event-action-btn" onclick="event.stopPropagation(); editEvent({{ $event->id }})">✎</button>
-    
-     
-    <form method="POST" action="{{ route('admin.schedule.slot.destroy', $event) }}" style="display:inline" onsubmit="event.stopPropagation(); return confirm('Удалить событие?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="event-action-btn delete" style="position: relative; z-index: 10;" onclick="event.stopPropagation();">
-            ✕
-        </button>
-    </form>
-</div>
-    <span class="event-time">⏰ {{ \Carbon\Carbon::parse($event->start_time)->format('H:i') }} – {{ \Carbon\Carbon::parse($event->end_time)->format('H:i') }}</span>
-    <span class="event-name">{{ $event->title }}</span>
-    @if($event->coach_name)
-        <span class="event-meta">Тренер: {{ $event->coach_name }}</span>
-    @endif
-</div>
-        @empty
-            <div class="empty-state">На этот день событий нет</div>
-        @endforelse
-
-        <button class="btn-add-event" onclick="openAddModal('{{ $selectedDate }}')">+ Добавить событие</button>
+                    @if($view === 'day')
+                        @php $day = $days[0]; @endphp
+                        <div class="day-cell">
+                            @include('partials.schedule-day-cell', [
+                                'day' => $day,
+                                'hour' => $hour,
+                                'eventsByDay' => $eventsByDay,
+                                'isAdmin' => true,
+                            ])
+                        </div>
+                    @else
+                        @foreach($days as $day)
+                            <div class="day-cell">
+                                @include('partials.schedule-day-cell', [
+                                    'day' => $day,
+                                    'hour' => $hour,
+                                    'eventsByDay' => $eventsByDay,
+                                    'isAdmin' => true,
+                                ])
+                            </div>
+                        @endforeach
+                    @endif
+                </div>
+            @endfor
+        </div>
     </div>
-</div>
+@endif
 
- 
+{{-- ================= МОДАЛКА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ ================= --}}
 <div class="modal-overlay" id="eventModal">
     <div class="modal-content">
         <button class="modal-close" onclick="closeModal()">✕</button>
-         <div id="modalNotifications" class="modal-notifications"></div>
+        <div id="modalNotifications" class="modal-notifications"></div>
         <h2 class="modal-title" id="modalTitle">Добавить событие</h2>
 
         <form id="eventForm" method="POST">
@@ -164,7 +190,9 @@
                 <label>Тип события</label>
                 <div class="type-options" id="typeOptions">
                     @foreach($categories as $category)
-                        <button type="button" class="type-option" data-value="{{ $category->id }}" data-color="{{ $category->color }}">
+                        <button type="button" class="type-option"
+                                data-value="{{ $category->id }}"
+                                data-color="{{ $category->color }}">
                             {{ $category->name }}
                         </button>
                     @endforeach
@@ -188,18 +216,18 @@
                 </div>
             </div>
 
-        <div class="form-group">
-    <label>Тренер</label>
-    <input type="text" name="coach_name" id="eventCoach" placeholder="Например: Иванов И.И.">
-</div>
-<div class="form-group">
-    <label>Разряд</label>
-    <input type="text" name="rank_category" id="eventRank" placeholder="Например: РАЗД 112">
-</div>
-<div class="form-group">
-    <label>Группа</label>
-    <input type="text" name="group_name" id="eventGroup" placeholder="Например: Мохначева">
-</div>
+            <div class="form-group">
+                <label>Тренер</label>
+                <input type="text" name="coach_name" id="eventCoach" placeholder="Например: Иванов И.И.">
+            </div>
+            <div class="form-group">
+                <label>Разряд</label>
+                <input type="text" name="rank_category" id="eventRank" placeholder="Например: РАЗД 112">
+            </div>
+            <div class="form-group">
+                <label>Группа</label>
+                <input type="text" name="group_name" id="eventGroup" placeholder="Например: Мохначева">
+            </div>
 
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Сохранить</button>
@@ -209,23 +237,33 @@
     </div>
 </div>
 
-<script id="eventsData" type="application/json">@json($dailyEvents->keyBy('id'))</script>
+<script id="eventsData" type="application/json">@json($eventsByDay->flatten()->keyBy('id'))</script>
+
 @endsection
 
 @push('scripts')
 <script>
-     
-     
-     
     const modal = document.getElementById('eventModal');
     const form = document.getElementById('eventForm');
     const eventsData = JSON.parse(document.getElementById('eventsData').textContent);
     const selectedDateFromServer = '{{ $selectedDate }}';
-    
 
-     
-     
-     
+    // Клик по дате открывает календарь; выбор дня перезагружает страницу
+    // с тем же объектом и видом, но на выбранную дату
+    document.querySelectorAll('.date-picker-input').forEach(function (input) {
+        input.addEventListener('click', function () {
+            if (typeof this.showPicker === 'function') {
+                try { this.showPicker(); } catch (e) {}
+            }
+        });
+        input.addEventListener('change', function () {
+            if (!this.value) return;
+            const url = new URL(window.location.href);
+            url.searchParams.set('date', this.value);
+            window.location.href = url.toString();
+        });
+    });
+
     function selectDate(date) {
         const url = new URL(window.location.href);
         url.searchParams.set('date', date);
@@ -248,47 +286,42 @@
         selectDate(new Date().toISOString().split('T')[0]);
     }
 
-     
-     
-     
     function showToast(message, type = 'error') {
         const container = document.getElementById('modalNotifications');
         if (!container) return;
 
         const toast = document.createElement('div');
         toast.className = `modal-toast ${type}`;
-        
-         
         const icon = type === 'success' ? '✔' : '✕';
         toast.innerHTML = `<span style="font-weight: 700; font-size: 16px;">${icon}</span> <span>${message}</span>`;
 
         container.appendChild(toast);
 
-         
         setTimeout(() => {
             toast.classList.add('fade-out');
             setTimeout(() => toast.remove(), 300);
         }, 3000);
     }
 
-     
-     
-     
-    function openAddModal(date) {
+    function openAddModal(date, hour = null) {
         modal.classList.add('active');
         document.getElementById('modalTitle').textContent = 'Добавить событие';
         document.getElementById('formMethod').value = 'POST';
         form.action = "{{ route('admin.schedule.slot.store') }}";
         form.reset();
-        
-         
+
         const notifications = document.getElementById('modalNotifications');
         if (notifications) notifications.innerHTML = '';
 
-         
         document.getElementById('eventDate').value = date || selectedDateFromServer;
-        
-         
+
+        if (hour !== null) {
+            const start = String(hour).padStart(2, '0') + ':00';
+            const end = String(hour + 1).padStart(2, '0') + ':00';
+            document.getElementById('eventStartTime').value = start;
+            document.getElementById('eventEndTime').value = end;
+        }
+
         document.querySelectorAll('.type-option').forEach(b => {
             b.classList.remove('selected');
             b.style.borderColor = '#e5e7eb';
@@ -300,36 +333,30 @@
         document.getElementById('eventRank').value = '';
         document.getElementById('eventGroup').value = '';
 
-        
         initTypeSelection();
     }
 
-     
-     
-     
     function editEvent(id) {
         const event = eventsData[id];
+        if (!event) return;
+
         modal.classList.add('active');
         document.getElementById('modalTitle').textContent = 'Редактировать';
         document.getElementById('formMethod').value = 'PUT';
         form.action = `/admin/schedule/slot/${id}`;
 
-         
         const notifications = document.getElementById('modalNotifications');
         if (notifications) notifications.innerHTML = '';
 
-         
         document.getElementById('eventTitle').value = event.title || '';
         const dateStr = event.event_date ? event.event_date.substring(0, 10) : selectedDateFromServer;
-document.getElementById('eventDate').value = dateStr;
-        document.getElementById('eventStartTime').value = event.start_time ? event.start_time.slice(0,5) : '';
-        document.getElementById('eventEndTime').value = event.end_time ? event.end_time.slice(0,5) : '';
+        document.getElementById('eventDate').value = dateStr;
+        document.getElementById('eventStartTime').value = event.start_time ? event.start_time.slice(0, 5) : '';
+        document.getElementById('eventEndTime').value = event.end_time ? event.end_time.slice(0, 5) : '';
         document.getElementById('eventCoach').value = event.coach_name || '';
         document.getElementById('eventRank').value = event.rank_category || '';
         document.getElementById('eventGroup').value = event.group_name || '';
 
-
-         
         document.querySelectorAll('.type-option').forEach(b => {
             if (parseInt(b.dataset.value) === event.category_id) {
                 b.classList.add('selected');
@@ -347,57 +374,70 @@ document.getElementById('eventDate').value = dateStr;
         initTypeSelection();
     }
 
-     
-     
-     
     function closeModal() {
         modal.classList.remove('active');
         form.reset();
-        
-         
         const notifications = document.getElementById('modalNotifications');
         if (notifications) notifications.innerHTML = '';
     }
 
-     
-     
-     
+    function deleteEvent(id) {
+        if (!confirm('Удалить это событие?')) return;
+
+        const token = document.querySelector('meta[name="csrf-token"]')?.content || '';
+
+        fetch(`/admin/schedule/slot/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': token,
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+            },
+        })
+        .then(function (response) {
+            if (response.ok) {
+                window.location.reload();
+            } else {
+                showToast('Не удалось удалить событие', 'error');
+            }
+        })
+        .catch(function () {
+            showToast('Ошибка сети при удалении', 'error');
+        });
+    }
+
     function initTypeSelection() {
         document.querySelectorAll('.type-option').forEach(btn => {
-            btn.onclick = null; 
-            btn.addEventListener('click', function(e) {
+            btn.onclick = null;
+            btn.addEventListener('click', function (e) {
                 e.preventDefault();
-                
+
                 document.querySelectorAll('.type-option').forEach(b => {
                     b.classList.remove('selected');
                     b.style.borderColor = '#e5e7eb';
                     b.style.backgroundColor = '#fff';
                     b.style.color = '#374151';
                 });
-                
+
                 this.classList.add('selected');
                 this.style.borderColor = this.dataset.color;
                 this.style.backgroundColor = this.dataset.color;
                 this.style.color = '#fff';
-                
+
                 document.getElementById('eventCategoryId').value = this.dataset.value;
             });
         });
     }
 
-    
-     
-     
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();  
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-         
         const categoryId = document.getElementById('eventCategoryId').value;
         if (!categoryId) {
             showToast('Пожалуйста, выберите категорию события!', 'error');
             return false;
         }
-        
+
         const start = document.getElementById('eventStartTime').value;
         const end = document.getElementById('eventEndTime').value;
         if (start >= end) {
@@ -405,10 +445,8 @@ document.getElementById('eventDate').value = dateStr;
             return false;
         }
 
-         
         const formData = new FormData(form);
 
-         
         fetch(form.action, {
             method: form.method,
             body: formData,
@@ -423,11 +461,8 @@ document.getElementById('eventDate').value = dateStr;
         })
         .then(({ status, data }) => {
             if (status === 422 || data.error) {
-                 
                 showToast(data.error || 'Ошибка валидации', 'error');
             } else if (data.success) {
-                 
-                 
                 closeModal();
                 window.location.reload();
             }
@@ -438,15 +473,22 @@ document.getElementById('eventDate').value = dateStr;
         });
     });
 
-     
-     
-     
     initTypeSelection();
-    
+
     if (modal) {
-        modal.addEventListener('click', function(e) {
+        modal.addEventListener('click', function (e) {
             if (e.target === modal) closeModal();
         });
     }
+
+    // Клик по плюсику на свободном часе
+    document.addEventListener('click', function (e) {
+        const cell = e.target.closest('.free-hour-cell');
+        if (!cell) return;
+
+        const date = cell.dataset.date;
+        const hour = parseInt(cell.dataset.hour, 10);
+        openAddModal(date, hour);
+    });
 </script>
 @endpush

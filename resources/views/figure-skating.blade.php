@@ -78,7 +78,7 @@
                         <div class="header-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         </div>
-                        <h3>Структура и органы управления</h3>
+                        <h3>Структура и органы управления образовательной организацией</h3>
                     </div>
                     <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
@@ -211,13 +211,32 @@
             </div>
 
              
+            <div class="figure-item" id="standarty">
+                <div class="figure-header" onclick="toggleFigure(this)">
+                    <div class="header-left">
+                        <div class="header-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                        </div>
+                        <h3>Образовательные стандарты</h3>
+                    </div>
+                    <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="figure-body">
+                    <p>Школа реализует дополнительную образовательную программу спортивной подготовки по виду спорта «фигурное катание на коньках» в соответствии с федеральными стандартами спортивной подготовки, утвержденными Министерством спорта Российской Федерации.</p>
+                    <div class="doc-links">
+                        <a href="{{ route('documents.index', ['category' => 'Документы школы фигурного катания', 'search' => 'Стандарт']) }}" class="doc-link">Федеральные стандарты спортивной подготовки (PDF)</a>
+                    </div>
+                </div>
+            </div>
+
+             
             <div class="figure-item" id="rukovodstvo">
                 <div class="figure-header" onclick="toggleFigure(this)">
                     <div class="header-left">
                         <div class="header-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                         </div>
-                        <h3>Руководство</h3>
+                        <h3>Руководство. Педагогический (научно-педагогический) состав</h3>
                     </div>
                     <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
@@ -232,22 +251,9 @@
                             <span class="info-value">8 (3412) 57-20-51 (доб. 105), skating_school@izhstal.udmr.ru</span>
                         </div>
                     </div>
-                </div>
-            </div>
 
-             
-<div class="figure-item" id="pedagogi">
-    <div class="figure-header" onclick="toggleFigure(this)">
-        <div class="header-left">
-            <div class="header-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-            </div>
-            <h3>Педагогический состав</h3>
-        </div>
-        <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-    </div>
-    <div class="figure-body">
-        <div class="coaches-grid">
+                    <p class="info-subtitle" id="pedagogi"><strong>Педагогический (научно-педагогический) состав:</strong></p>
+                    <div class="coaches-grid">
              
             <div class="coach-card">
                 <div class="coach-photo">
@@ -389,7 +395,7 @@
                         <div class="header-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                         </div>
-                        <h3>Материально-техническое обеспечение и доступная среда</h3>
+                        <h3>Материально-техническое обеспечение и оснащенность образовательного процесса</h3>
                     </div>
                     <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
@@ -397,8 +403,23 @@
                     <p>Занятия проходят на базе крытого катка «Олимпиец», ЦАС «Удмуртия» и Ледовой арены «Можга».</p>
                     <div class="doc-links">
                         <a href="{{ route('schedule') }}" class="doc-link">Информация об объектах</a>
-                        <a href="{{ route('documents.index', ['category' => 'Документы школы фигурного катания', 'search' => 'Паспорт']) }}" class="doc-link">Паспорт доступности (PDF)</a>
                     </div>
+                </div>
+            </div>
+
+             
+            <div class="figure-item" id="stipendii">
+                <div class="figure-header" onclick="toggleFigure(this)">
+                    <div class="header-left">
+                        <div class="header-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                        </div>
+                        <h3>Стипендии и меры поддержки обучающихся</h3>
+                    </div>
+                    <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+                <div class="figure-body">
+                    <p>Стипендии не предусмотрены.</p>
                 </div>
             </div>
 
@@ -454,7 +475,7 @@
                         <div class="header-icon">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
                         </div>
-                        <h3>Вакантные места для приема (перевода)</h3>
+                        <h3>Вакантные места для приема (перевода) обучающихся</h3>
                     </div>
                     <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
@@ -464,18 +485,21 @@
             </div>
 
              
-            <div class="figure-item" id="stipendii">
+            <div class="figure-item" id="dostupnaya-sreda">
                 <div class="figure-header" onclick="toggleFigure(this)">
                     <div class="header-left">
                         <div class="header-icon">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="4" r="1"></circle><path d="m18 19 1-7-6 1"></path><path d="m5 8 3-3 5.5 3-2.36 3.5"></path><path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path><path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path></svg>
                         </div>
-                        <h3>Стипендии и меры поддержки обучающихся</h3>
+                        <h3>Доступная среда</h3>
                     </div>
                     <svg class="figure-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </div>
                 <div class="figure-body">
-                    <p>Стипендии не предусмотрены.</p>
+                    <p>Информация о специальных условиях для обучения инвалидов и лиц с ограниченными возможностями здоровья: специально оборудованные учебные кабинеты, объекты для проведения практических занятий, объекты спорта, средства обучения и воспитания, беспрепятственный доступ в здания, условия питания и охраны здоровья, доступ к информационным системам и электронным образовательным ресурсам.</p>
+                    <div class="doc-links">
+                        <a href="{{ route('documents.index', ['category' => 'Документы школы фигурного катания', 'search' => 'Паспорт']) }}" class="doc-link">Паспорт доступности (PDF)</a>
+                    </div>
                 </div>
             </div>
 

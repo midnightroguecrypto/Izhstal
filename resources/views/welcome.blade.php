@@ -2,128 +2,117 @@
 
 @section('content')
 
-     
+    {{-- ================= СЛАЙДЕР ================= --}}
     <section class="hero-slider-custom">
         <div class="slider-container" id="customSlider">
-            
-             
+
             <div class="slide active" style="background-image: url('{{ asset('img/1 хоккей вхл.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Хоккейный клуб «Ижсталь»</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide1">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/2 фигурное катание.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Фигурное катание</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide3">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/3 детский хоккей.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Детский хоккей</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide4">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/4 керлинг 2.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Керлинг</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide5">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/5 следж - хоккей.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Следж-хоккей</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide6">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/6-1 плавание.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Плавание</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide7">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/7-1 тренажерный зал.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Тренажёрный зал</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide8">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/8 командные виды спорта.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Командные виды спорта</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide9">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
 
-             
             <div class="slide" style="background-image: url('{{ asset('img/11 массовое катание.jpg') }}');">
                 <div class="slide-overlay"></div>
                 <div class="slide-content container">
                     <h1 class="hero-title">Массовое катание</h1>
                     <div class="hero-actions">
                         <button class="btn-primary open-modal" data-id="slide10">Подробнее</button>
-                        <a href="#" class="btn-outline">Задать вопрос</a>
+                        <a href="{{ route('contacts') }}" class="btn-outline">Задать вопрос</a>
                     </div>
                 </div>
             </div>
         </div>
 
-         
         <button class="slider-arrow left" id="prevSlide">‹</button>
         <button class="slider-arrow right" id="nextSlide">›</button>
 
-         
         <div class="slider-dots" id="sliderDots"></div>
     </section>
 
-     
+    {{-- ================= СТАТИСТИКА ================= --}}
     <section class="stats-section">
         <div class="container">
             <div class="stats-grid">
@@ -183,7 +172,7 @@
         </div>
     </section>
 
-     
+    {{-- ================= СЕКЦИИ ================= --}}
     <section class="sports-section">
         <div class="container">
             <div class="section-header">
@@ -192,7 +181,6 @@
             </div>
 
             <div class="sports-grid">
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -204,10 +192,8 @@
                     </div>
                     <h3 class="sport-title">Хоккей</h3>
                     <p class="sport-desc">ВХЛ, детский хоккей, следж-хоккей. Тренировки для всех уровней подготовки.</p>
-                  
-            </div>
+                </div>
 
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -217,10 +203,8 @@
                     </div>
                     <h3 class="sport-title">Фигурное катание</h3>
                     <p class="sport-desc">Школа фигурного катания. Набор детей с 6 лет. Профессиональные тренеры.</p>
-                    
                 </div>
 
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -231,10 +215,8 @@
                     </div>
                     <h3 class="sport-title">Керлинг</h3>
                     <p class="sport-desc">Командная игра на льду. Подходит для любого возраста и уровня подготовки.</p>
-                    
                 </div>
 
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -246,10 +228,8 @@
                     </div>
                     <h3 class="sport-title">Плавание</h3>
                     <p class="sport-desc">Бассейн с комфортной температурой. Свободное плавание и занятия с тренером.</p>
-                    
                 </div>
 
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -262,10 +242,8 @@
                     </div>
                     <h3 class="sport-title">Тренажёрный зал</h3>
                     <p class="sport-desc">Современное оборудование, опытные инструкторы, индивидуальные программы.</p>
-                    
                 </div>
 
-                 
                 <div class="sport-card">
                     <div class="sport-icon">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -276,13 +254,12 @@
                     </div>
                     <h3 class="sport-title">Командные виды</h3>
                     <p class="sport-desc">Волейбол, баскетбол, мини-футбол. Аренда залов для команд и турниров.</p>
-
                 </div>
             </div>
         </div>
     </section>
 
-     
+    {{-- ================= ПОЧЕМУ ВЫБИРАЮТ ================= --}}
     <section class="why-us-section">
         <div class="container">
             <div class="section-header">
@@ -360,7 +337,7 @@
         </div>
     </section>
 
-     
+    {{-- ================= CTA ================= --}}
     <section class="cta-section">
         <div class="container">
             <div class="cta-content">
@@ -374,226 +351,262 @@
         </div>
     </section>
 
-     
- 
-<section class="partners-section">
-    <div class="container">
-        <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Наши партнёры и учредители</h2>
-        <div class="partners-grid">
-            
-             
-            <a href="https://udmr.ru" target="_blank" class="partner-logo-wrapper">
-                <img src="{{ asset('img/8421745.png') }}" 
-                     alt="Правительство Удмуртии" 
-                     class="partner-img"
-                     loading="lazy">
-                <span class="partner-name">Правительство УР</span>
-            </a>
+    {{-- ================= ПАРТНЁРЫ ================= --}}
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 40px;">Наши партнёры и учредители</h2>
+            <div class="partners-grid">
+                <a href="https://udmr.ru" target="_blank" class="partner-logo-wrapper">
+                    <img src="{{ asset('img/8421745.png') }}" alt="Правительство Удмуртии" class="partner-img" loading="lazy">
+                    <span class="partner-name">Правительство УР</span>
+                </a>
+                <a href="https://vhlru.ru" target="_blank" class="partner-logo-wrapper">
+                    <img src="{{ asset('img/Pari_Logo_Backing.png') }}" alt="ВХЛ Кубок Шелкового пути" class="partner-img" loading="lazy">
+                    <span class="partner-name">PARI ВХЛ</span>
+                </a>
+                <a href="https://fhr.ru" target="_blank" class="partner-logo-wrapper">
+                    <img src="{{ asset('img/Лого_ФХР.png') }}" alt="Федерация хоккея России" class="partner-img" loading="lazy">
+                    <span class="partner-name">ФХР</span>
+                </a>
+                <a href="https://izh.ru" target="_blank" class="partner-logo-wrapper">
+                    <img src="{{ asset('img/Coat_of_Arms_of_Izhevsk_(Udmurtia).svg.webp') }}" alt="Администрация Ижевска" class="partner-img" loading="lazy">
+                    <span class="partner-name">Администрация Ижевска</span>
+                </a>
+                <a href="#" class="partner-logo-wrapper">
+                    <img src="{{ asset('img/441.png') }}" alt="АО Ижсталь" class="partner-img" loading="lazy">
+                    <span class="partner-name">АО «Ижсталь»</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-             
-            <a href="https://vhlru.ru" target="_blank" class="partner-logo-wrapper">
-                <img src="{{ asset('img/Pari_Logo_Backing.png') }}" 
-                     alt="ВХЛ Кубок Шелкового пути" 
-                     class="partner-img"
-                     loading="lazy">
-                <span class="partner-name">PARI ВХЛ</span>
-            </a>
+    {{-- ================= НОВОСТИ ================= --}}
+    <section class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Новости</h2>
+                <p class="section-subtitle">Актуальные события ледового дворца «Ижсталь»</p>
+            </div>
 
-             
-            <a href="https://fhr.ru" target="_blank" class="partner-logo-wrapper">
-                <img src="{{ asset('img/Лого_ФХР.png') }}" 
-                     alt="Федерация хоккея России" 
-                     class="partner-img"
-                     loading="lazy">
-                <span class="partner-name">ФХР</span>
-            </a>
+            <div class="news-grid">
+                @forelse($news ?? [] as $item)
+                    <article class="news-card">
+                        @if(!empty($item->image))
+                            <div class="news-image">
+                                <img src="{{ asset($item->image) }}" alt="{{ $item->title }}" loading="lazy">
+                            </div>
+                        @endif
+                        <div class="news-body">
+                            <div class="news-meta">
+                                <span class="news-date">{{ optional($item->published_at)->format('d.m.Y') }}</span>
+                            </div>
+                            <h3 class="news-title">{{ $item->title }}</h3>
+                            <p class="news-excerpt">{{ \Illuminate\Support\Str::limit($item->excerpt ?: strip_tags($item->content), 120) }}</p>
+                            <button class="news-more open-news" data-news-index="{{ $loop->index }}">Читать далее</button>
+                        </div>
+                    </article>
+                @empty
+                    <p class="news-empty">Пока новостей нет. Загляните позже.</p>
+                @endforelse
+            </div>
+        </div>
+    </section>
 
-             
-            <a href="https://izh.ru" target="_blank" class="partner-logo-wrapper">
-                <img src="{{ asset('img/Coat_of_Arms_of_Izhevsk_(Udmurtia).svg.webp') }}" 
-                     alt="Администрация Ижевска" 
-                     class="partner-img"
-                     loading="lazy">
-                <span class="partner-name">Администрация Ижевска</span>
-            </a>
-
-
-
-             
-            <a href="#" class="partner-logo-wrapper">
-                 
-                <img src="{{ asset('img/441.png') }}" 
-                     alt="АО Ижсталь" 
-                     class="partner-img"
-                     loading="lazy">
-                <span class="partner-name">АО «Ижсталь»</span>
-            </a>
-
+    {{-- Модальное окно новости --}}
+    <div class="modal-overlay" id="newsModalOverlay">
+        <div class="modal-content news-modal-content">
+            <button class="modal-close" id="closeNewsModal">✕</button>
+            <img id="newsModalImage" class="news-modal-image" src="" alt="" style="display:none;">
+            <h2 class="modal-title" id="newsModalTitle">Новость</h2>
+            <div class="news-modal-date" id="newsModalDate"></div>
+            <div class="modal-body" id="newsModalBody"></div>
         </div>
     </div>
-</section>
 
-     
-    @include('partials.events-block')
- 
-
-     
+    {{-- Модальное окно слайдера --}}
     <div class="modal-overlay" id="modalOverlay">
         <div class="modal-content">
             <button class="modal-close" id="closeModal">✕</button>
             <h2 class="modal-title" id="modalTitle">Заголовок</h2>
-            <div class="modal-body" id="modalBody">
-                 
-            </div>
+            <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
+  {{-- Данные новостей для JS --}}
+@php
+    $newsForJs = ($news ?? collect())->map(function ($n) {
+        return [
+            'title'   => $n->title,
+            'date'    => optional($n->published_at)->format('d.m.Y'),
+            'image'   => $n->image ? asset($n->image) : '',
+            'excerpt' => $n->excerpt,
+            'content' => $n->content,
+        ];
+    })->values();
+@endphp
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-     
-    const slides = document.querySelectorAll('.slide');
-    const dotsContainer = document.getElementById('sliderDots');
-    const prevBtn = document.getElementById('prevSlide');
-    const nextBtn = document.getElementById('nextSlide');
-    
-    let currentIndex = 0;
-    const totalSlides = slides.length;
+    window.__news = @json($newsForJs);
+</script>
 
-     
-    for (let i = 0; i < totalSlides; i++) {
-        const dot = document.createElement('div');
-        dot.classList.add('dot');
-        if (i === 0) dot.classList.add('active');
-        dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
-    }
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
 
-    const dots = document.querySelectorAll('.dot');
+        /* ===== СЛАЙДЕР ===== */
+        const slides = document.querySelectorAll('.slide');
+        const dotsContainer = document.getElementById('sliderDots');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
 
-    function goToSlide(index) {
-        slides[currentIndex].classList.remove('active');
-        dots[currentIndex].classList.remove('active');
-        
-        currentIndex = index;
-        slides[currentIndex].classList.add('active');
-        dots[currentIndex].classList.add('active');
-    }
+        let currentIndex = 0;
+        const totalSlides = slides.length;
 
-    nextBtn.addEventListener('click', () => {
-        let nextIndex = (currentIndex + 1) % totalSlides;
-        goToSlide(nextIndex);
-    });
-
-    prevBtn.addEventListener('click', () => {
-        let prevIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-        goToSlide(prevIndex);
-    });
-
-     
-    setInterval(() => {
-        let nextIndex = (currentIndex + 1) % totalSlides;
-        goToSlide(nextIndex);
-    }, 5000);
-
-     
-    const modalOverlay = document.getElementById('modalOverlay');
-    const closeModalBtn = document.getElementById('closeModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalBody = document.getElementById('modalBody');
-    const openButtons = document.querySelectorAll('.open-modal');
-
-     
-    const modalData = {
-        'slide1': {
-            title: 'Хоккейный клуб «Ижсталь»',
-            text: ` 
-                <p><strong>Команда основана в 1958 году</strong> и представляет Удмуртскую Республику.</p>
-                <p>Название «Ижсталь» берет свои истоки от крупнейшего металлургического предприятия ПО «Ижсталь», которое на протяжении многих лет являлось учредителем клуба.</p>
-                <p>В настоящее время КК «Олимпиец» является домашней ареной для проведения домашних матчей Чемпионата <em>«PARI Всероссийская хоккейная лига – Кубок Шелкового пути»</em>.</p>
-            `
-        },
-        'slide3': {
-            title: 'Фигурное катание',
-            text: `
-                <p><strong>Спортивная школа по фигурному катанию на коньках</strong> создана как структурное подразделение автономного учреждения «Ледовый дворец «Ижсталь» <strong>в сентябре 2013 года</strong>.</p>
-                
-                <p><strong>Гордость школы — Алина Загитова</strong> (Заслуженный мастер спорта России по фигурному катанию на коньках (2018), Мастер спорта России международного класса (2017), Мастер спорта России (2016)).</p>
-                
-                <p>В её активе:</p>
-                <ul class="modal-list">
-                    <li>Призер и победитель Чемпионата и Первенства России;</li>
-                    <li>Золотая медаль на чемпионате Европы в Москве;</li>
-                    <li>Серебро в командном турнире и золото в индивидуальных соревнованиях Олимпиады 2018 г.;</li>
-                    <li>Чемпион мира (2019).</li>
-                </ul>
-                
-                <p>Алина Загитова тренировалась в ДЮСШ г. Ижевск в группе Антипиной Н.А. и Санининой Л.Г. до 2015 г.</p>
-                
-                <div class="modal-highlight">
-                    <p><strong>Набор в подготовительную группу</strong> детей в школу фигурного катания в Ижевске ведется <strong>с 6 лет</strong>.</p>
-                </div>
-            `
-        },
-        'slide4': {
-            title: 'Детский хоккей',
-            text: '<p>Секция детского хоккея открыта для мальчиков и девочек. Занятия проходят под руководством профессионалов.</p>'
-        },
-        'slide5': {
-            title: 'Керлинг',
-            text: '<p>Керлинг — захватывающий командный вид спорта. Попробуйте себя на льду нашего дворца!</p>'
-        },
-        'slide6': {
-            title: 'Следж-хоккей',
-            text: '<p>Следж-хоккей — это паралимпийский вид спорта. У нас тренируются команды, показывающие высокие результаты.</p>'
-        },
-        'slide7': {
-            title: 'Плавание',
-            text: '<p>Бассейн предлагает сеансы свободного плавания и занятия с инструктором. Вода всегда чистая и комфортной температуры.</p>'
-        },
-        'slide8': {
-            title: 'Тренажёрный зал',
-            text: '<p>Современные тренажёры, опытные инструкторы и уютная атмосфера для эффективных тренировок.</p>'
-        },
-        'slide9': {
-            title: 'Командные виды спорта',
-            text: '<p>Наши залы подходят для волейбола, баскетбола и мини-футбола. Арендуйте зал для своей команды.</p>'
-        },
-        'slide10': {
-            title: 'Массовое катание',
-            text: '<p>Прокат коньков и весёлое времяпровождение для всей семьи. Приходите на массовые катания!</p>'
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
         }
-    };
 
-     
-    openButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const id = this.getAttribute('data-id');
-            const data = modalData[id];
-            
-            if (data) {
-                modalTitle.textContent = data.title;
-                modalBody.innerHTML = data.text;
-            }
-            
-            modalOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
+        const dots = document.querySelectorAll('.dot');
+
+        function goToSlide(index) {
+            slides[currentIndex].classList.remove('active');
+            dots[currentIndex].classList.remove('active');
+            currentIndex = index;
+            slides[currentIndex].classList.add('active');
+            dots[currentIndex].classList.add('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            goToSlide((currentIndex + 1) % totalSlides);
         });
-    });
 
-     
-    closeModalBtn.addEventListener('click', () => {
-        modalOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-    });
+        prevBtn.addEventListener('click', () => {
+            goToSlide((currentIndex - 1 + totalSlides) % totalSlides);
+        });
 
-     
-    modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) {
+        setInterval(() => {
+            goToSlide((currentIndex + 1) % totalSlides);
+        }, 5000);
+
+        /* ===== МОДАЛКА СЛАЙДОВ ===== */
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const openButtons = document.querySelectorAll('.open-modal');
+
+        const modalData = {
+            'slide1': {
+                title: 'Хоккейный клуб «Ижсталь»',
+                text: `<p><strong>Команда основана в 1958 году</strong> и представляет Удмуртскую Республику.</p>
+                       <p>Название «Ижсталь» берет свои истоки от крупнейшего металлургического предприятия ПО «Ижсталь», которое на протяжении многих лет являлось учредителем клуба.</p>
+                       <p>В настоящее время КК «Олимпиец» является домашней ареной для проведения домашних матчей Чемпионата <em>«PARI Всероссийская хоккейная лига – Кубок Шелкового пути»</em>.</p>`
+            },
+            'slide3': {
+                title: 'Фигурное катание',
+                text: `<p><strong>Спортивная школа по фигурному катанию на коньках</strong> создана как структурное подразделение автономного учреждения «Ледовый дворец «Ижсталь» <strong>в сентябре 2013 года</strong>.</p>
+                       <p><strong>Гордость школы — Алина Загитова</strong> (Заслуженный мастер спорта России по фигурному катанию на коньках (2018), Мастер спорта России международного класса (2017), Мастер спорта России (2016)).</p>
+                       <p>В её активе:</p>
+                       <ul class="modal-list">
+                           <li>Призер и победитель Чемпионата и Первенства России;</li>
+                           <li>Золотая медаль на чемпионате Европы в Москве;</li>
+                           <li>Серебро в командном турнире и золото в индивидуальных соревнованиях Олимпиады 2018 г.;</li>
+                           <li>Чемпион мира (2019).</li>
+                       </ul>
+                       <p>Алина Загитова тренировалась в ДЮСШ г. Ижевск в группе Антипиной Н.А. и Санининой Л.Г. до 2015 г.</p>
+                       <div class="modal-highlight"><p><strong>Набор в подготовительную группу</strong> детей в школу фигурного катания в Ижевске ведется <strong>с 6 лет</strong>.</p></div>`
+            },
+            'slide4': { title: 'Детский хоккей', text: '<p>Секция детского хоккея открыта для мальчиков и девочек. Занятия проходят под руководством профессионалов.</p>' },
+            'slide5': { title: 'Керлинг', text: '<p>Керлинг — захватывающий командный вид спорта. Попробуйте себя на льду нашего дворца!</p>' },
+            'slide6': { title: 'Следж-хоккей', text: '<p>Следж-хоккей — это паралимпийский вид спорта. У нас тренируются команды, показывающие высокие результаты.</p>' },
+            'slide7': { title: 'Плавание', text: '<p>Бассейн предлагает сеансы свободного плавания и занятия с инструктором. Вода всегда чистая и комфортной температуры.</p>' },
+            'slide8': { title: 'Тренажёрный зал', text: '<p>Современные тренажёры, опытные инструкторы и уютная атмосфера для эффективных тренировок.</p>' },
+            'slide9': { title: 'Командные виды спорта', text: '<p>Наши залы подходят для волейбола, баскетбола и мини-футбола. Арендуйте зал для своей команды.</p>' },
+            'slide10': { title: 'Массовое катание', text: '<p>Прокат коньков и весёлое времяпровождение для всей семьи. Приходите на массовые катания!</p>' }
+        };
+
+        openButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const id = this.getAttribute('data-id');
+                const data = modalData[id];
+                if (data) {
+                    modalTitle.textContent = data.title;
+                    modalBody.innerHTML = data.text;
+                }
+                modalOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeModalBtn.addEventListener('click', () => {
             modalOverlay.classList.remove('active');
             document.body.style.overflow = '';
-        }
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        /* ===== МОДАЛКА НОВОСТЕЙ ===== */
+        const newsOverlay = document.getElementById('newsModalOverlay');
+        const closeNewsModal = document.getElementById('closeNewsModal');
+        const newsModalTitle = document.getElementById('newsModalTitle');
+        const newsModalDate = document.getElementById('newsModalDate');
+        const newsModalBody = document.getElementById('newsModalBody');
+        const newsModalImage = document.getElementById('newsModalImage');
+
+        document.querySelectorAll('.open-news').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const idx = this.dataset.newsIndex;
+                const item = window.__news && window.__news[idx];
+                if (!item) return;
+
+                newsModalTitle.textContent = item.title || 'Новость';
+                newsModalDate.textContent = item.date || '';
+
+                if (item.image) {
+                    newsModalImage.src = item.image;
+                    newsModalImage.alt = item.title;
+                    newsModalImage.style.display = 'block';
+                } else {
+                    newsModalImage.style.display = 'none';
+                    newsModalImage.src = '';
+                }
+
+                let html = '';
+                if (item.content && item.content.trim() !== '') {
+                    html = item.content;
+                } else if (item.excerpt && item.excerpt.trim() !== '') {
+                    html = `<p>${item.excerpt}</p>
+                            <p>Полная версия материала будет опубликована в ближайшее время. Следите за обновлениями на сайте ледового дворца «Ижсталь».</p>`;
+                } else {
+                    html = '<p>Подробная информация появится позже. Следите за новостями на сайте.</p>';
+                }
+                newsModalBody.innerHTML = html;
+
+                newsOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeNewsModal?.addEventListener('click', () => {
+            newsOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        newsOverlay?.addEventListener('click', (e) => {
+            if (e.target === newsOverlay) {
+                newsOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
     });
-});
-</script>
+    </script>
 @endsection

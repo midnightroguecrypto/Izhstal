@@ -1,0 +1,1022 @@
+/* =========================================
+   СТРАНИЦА РАСПИСАНИЯ
+   ========================================= */
+.schedule-page {
+    background: #F4F7F9;
+    padding: 40px 0 80px;
+    font-family: 'Inter', sans-serif;
+    --hour-height: 50px; /* высота одной строки-часа на экране */
+}
+
+/* В админке нет обёртки .schedule-page, поэтому переменную задаём
+   и на саму сетке — иначе высота событий в админке не растягивается */
+.schedule-grid {
+    --hour-height: 50px;
+}
+
+.schedule-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.schedule-title-block .section-label {
+    display: block;
+    font-size: 11px;
+    color: #64758C;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.schedule-title-block .page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0A1F44;
+}
+
+.schedule-controls {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Селект площадки — под названием (в блоке заголовка) */
+.schedule-title-block .filters-form {
+    margin-top: 12px;
+}
+
+/* Кастомный селект площадки — в стиле сайта (как на главной, .events-section) */
+.schedule-page .custom-select-wrapper {
+    position: relative;
+    width: 320px;
+}
+
+.schedule-page .custom-select-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #E5EBF0;
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    color: #0A1F44;
+}
+
+.schedule-page .custom-select-btn:hover {
+    border-color: #00A3FF;
+}
+
+.schedule-page .select-value {
+    font-size: 14px;
+    color: #0A1F44;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 264px;
+}
+
+.schedule-page .select-arrow {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    stroke: #0A1F44;
+}
+
+.schedule-page .custom-select-wrapper.open .custom-select-btn {
+    border-color: #00A3FF;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.schedule-page .custom-select-wrapper.open .select-arrow {
+    transform: rotate(180deg);
+}
+
+.schedule-page .custom-select-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #00A3FF;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px 0;
+}
+
+.schedule-page .custom-select-wrapper.open .custom-select-menu {
+    display: flex;
+}
+
+.schedule-page .custom-select-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #0A1F44;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.schedule-page .custom-select-item:hover {
+    background: #F4F7F9;
+}
+
+.schedule-page .custom-select-item.active {
+    background: #00A3FF;
+    color: #fff;
+    margin: 7px;
+}
+
+.schedule-page .custom-select-menu {
+    scrollbar-width: thin;
+    scrollbar-color: #00A3FF transparent;
+}
+
+.schedule-page .custom-select-menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.schedule-page .custom-select-menu::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    margin: 4px 0;
+}
+
+.schedule-page .custom-select-menu::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00A3FF 0%, #007fc7 100%);
+    border-radius: 10px;
+    border: 2px solid #fff;
+    background-clip: padding-box;
+    transition: background 0.3s;
+}
+
+.schedule-page .custom-select-menu::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #33b8ff 0%, #00A3FF 100%);
+}
+
+/* Строка «площадка + период» — только в печати (на экране площадка в селекте) */
+.print-schedule-meta {
+    display: none;
+}
+
+.week-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-btn {
+    background: #fff;
+    border: 1px solid #E5EBF0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #0A1F44;
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+.nav-btn:hover {
+    background: #00A3FF;
+    color: #fff;
+    border-color: #00A3FF;
+}
+
+.current-week {
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 140px;
+    text-align: center;
+}
+
+/* Клик по дате/периоду открывает календарь: поверх подписи лежит
+   прозрачный input[type=date], поэтому выбор работает нативно */
+.date-picker-label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.date-picker-label .date-picker-icon {
+    flex: 0 0 auto;
+    opacity: .55;
+    transition: color .2s, opacity .2s;
+}
+
+.date-picker-label:hover .date-picker-icon {
+    color: #00A3FF;
+    opacity: 1;
+}
+
+.date-picker-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.btn-today {
+    background: #00A3FF;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* --- СЕТКА ДЛЯ ДНЯ / НЕДЕЛИ --- */
+.schedule-grid-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #E5EBF0;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.schedule-grid {
+    display: flex;
+    flex-direction: column;
+    min-width: 1400px;
+}
+
+/* Вид «День»: один день на всю ширину, а не на 1/7 сетки */
+.schedule-grid.day-view {
+    min-width: 0;
+}
+
+.schedule-grid.day-view .grid-header,
+.schedule-grid.day-view .grid-row {
+    grid-template-columns: 80px 1fr;
+}
+
+.grid-header {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    border-bottom: 1px solid #E5EBF0;
+    padding-bottom: 10px;
+    margin-bottom: 0;
+}
+
+.time-col-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64758C;
+    text-align: center;
+}
+
+.day-col-header {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0A1F44;
+    padding: 8px 5px;
+    border-left: 1px solid #F0F4F8;
+    white-space: nowrap;
+}
+
+.day-col-header.today {
+    background: #F0F8FF;
+    border-radius: 8px;
+}
+
+.grid-row {
+    display: grid;
+    grid-template-columns: 80px repeat(7, 1fr);
+    min-height: var(--hour-height);
+    border-bottom: 1px solid #F0F4F8;
+    overflow: visible;
+}
+
+.time-col {
+    font-size: 12px;
+    color: #64758C;
+    text-align: center;
+    padding-top: 8px;
+    font-weight: 500;
+}
+
+.day-cell {
+    border-left: 1px solid #F0F4F8;
+    position: relative;
+    padding: 0;
+    min-height: var(--hour-height);
+    height: auto;
+    overflow: visible;
+}
+
+/* Горизонтальные полосы: каждый второй час слегка подсвечен */
+.schedule-grid .grid-row:nth-child(even) .time-col,
+.schedule-grid .grid-row:nth-child(even) .day-cell {
+    background: #F7F9FB;
+}
+
+/* Блоки событий */
+.event-block {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 11px;
+    line-height: 1.15;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    box-sizing: border-box;
+}
+
+/* Строки внутри блока не сжимаются: иначе в коротком событии текст
+   обрезается посередине строки (JS скрывает лишние .event-sub целиком) */
+.event-block > * {
+    flex: 0 0 auto;
+}
+
+/* Событие на весь день: вплотную на всю высоту и ширину колонки дня */
+.event-block--all-day {
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+}
+
+.event-time {
+    font-size: 10px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 1px;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.event-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+}
+
+.event-sub {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.15;
+    margin-top: 0;
+}
+
+/* Кнопка удаления */
+.event-delete-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    padding: 0;
+    transition: background 0.2s;
+}
+
+.event-delete-btn:hover {
+    background: #FF4B4B;
+    color: #fff;
+}
+
+/* --- СЕТКА НА МЕСЯЦ --- */
+.month-grid-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #E5EBF0;
+    padding: 20px;
+}
+
+.month-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.month-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid #E5EBF0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.month-day-name {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64758C;
+    text-transform: uppercase;
+}
+
+.month-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid #F0F4F8;
+}
+
+.month-day {
+    border-left: 1px solid #F0F4F8;
+    min-height: 100px;
+    padding: 6px;
+    position: relative;
+    background: #fff;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.month-day:hover {
+    background: #F7FBFF;
+}
+
+/* Плюсик добавления события в дне месяца — только при наведении */
+.month-day-plus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #00A3FF;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+    z-index: 3;
+}
+
+.month-day:hover .month-day-plus {
+    opacity: 1;
+}
+
+.month-day.other-month {
+    background: #F9FBFC;
+    opacity: 0.5;
+}
+
+.month-day.today {
+    background: #F0F8FF;
+}
+
+.month-day-number {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0A1F44;
+    margin-bottom: 4px;
+}
+
+.month-day-events {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.month-event {
+    position: relative;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 9px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.month-event .event-delete-btn {
+    position: static;
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.month-event-time {
+    font-weight: 700;
+}
+
+.month-event-title {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Переключатель режимов */
+.view-switcher {
+    display: flex;
+    background: #fff;
+    border: 1px solid #E5EBF0;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.view-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64758C;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.view-btn:hover {
+    color: #0A1F44;
+}
+
+.view-btn.active {
+    background: #00A3FF;
+    color: #fff;
+}
+
+/* =========================================
+   ПЛЮСИК НА СВОБОДНОМ ЧАСЕ (АДМИНКА)
+   ========================================= */
+.free-hour-cell {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #00A3FF;
+    font-size: 22px;
+    font-weight: 700;
+    opacity: 0; /* плюсик виден только при наведении на час */
+    transition: opacity .2s, background .2s;
+    user-select: none;
+    z-index: 1;
+}
+
+.free-hour-cell:hover {
+    opacity: 1;
+    background: #F0F8FF;
+}
+
+.free-hour-plus {
+    pointer-events: none;
+}
+
+/* =========================================
+   АДАПТИВ
+   ========================================= */
+.schedule-grid-wrapper::-webkit-scrollbar,
+.month-grid-wrapper::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+.schedule-grid-wrapper::-webkit-scrollbar-track,
+.month-grid-wrapper::-webkit-scrollbar-track {
+    background: #EDF3F7;
+    border-radius: 10px;
+}
+
+.schedule-grid-wrapper::-webkit-scrollbar-thumb,
+.month-grid-wrapper::-webkit-scrollbar-thumb {
+    background: #00A3FF;
+    border-radius: 10px;
+    border: 2px solid #EDF3F7;
+}
+
+.schedule-grid-wrapper::-webkit-scrollbar-thumb:hover,
+.month-grid-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #0088cc;
+}
+
+.schedule-grid-wrapper,
+.month-grid-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #00A3FF #EDF3F7;
+}
+
+.mobile-scroll-hint {
+    display: none;
+    text-align: center;
+    font-size: 12px;
+    color: #64758C;
+    padding: 8px;
+    background: #F0F8FF;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 992px) {
+    .schedule-page { padding: 20px 0 40px; --hour-height: 50px; }
+    .schedule-container { padding: 0 12px; }
+
+    .schedule-header { flex-direction: column; align-items: stretch; gap: 12px; }
+    .schedule-title-block .page-title { font-size: 26px; }
+
+    .schedule-controls { flex-direction: column; gap: 10px; }
+    .schedule-page .custom-select-wrapper { width: 100%; }
+
+    .week-nav { justify-content: space-between; width: 100%; }
+    .current-week { font-size: 13px; min-width: auto; text-align: center; }
+
+    .view-switcher { width: 100%; justify-content: center; }
+    .view-btn { flex: 1; text-align: center; font-size: 13px; }
+
+    .schedule-grid-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 12px 16px;
+    }
+
+    .schedule-grid { min-width: 900px; }
+
+    .grid-header,
+    .grid-row {
+        grid-template-columns: 60px repeat(7, 1fr);
+    }
+
+    .time-col-header, .time-col { font-size: 11px; }
+    .day-col-header {
+        font-size: 12px;
+        padding: 4px 2px;
+        white-space: nowrap;
+    }
+
+    .event-block {
+        left: 1px; right: 1px;
+        padding: 4px 5px;
+        font-size: 11px;
+    }
+    .event-time { font-size: 10px; }
+    .event-title { font-size: 12px; }
+    .event-sub { font-size: 10px; }
+
+    .schedule-grid.day-view { min-width: 0; width: 100%; }
+    .schedule-grid.day-view .grid-header,
+    .schedule-grid.day-view .grid-row {
+        grid-template-columns: 50px 1fr;
+        width: 100%;
+    }
+    .schedule-grid.day-view .day-cell { border-left: none; }
+    .schedule-grid.day-view .event-block {
+        left: 0; right: 0; width: 100%; box-sizing: border-box;
+    }
+
+    .month-grid-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 12px 16px;
+    }
+    .month-grid { min-width: 800px; }
+    .month-day { min-height: 90px; padding: 6px; }
+    .month-day-number { font-size: 13px; }
+    .month-event { font-size: 9px; padding: 2px 4px; }
+    .month-day-name { font-size: 11px; }
+
+    .mobile-scroll-hint { display: block; }
+}
+
+@media (max-width: 768px) {
+    .schedule-title-block .page-title { font-size: 22px; }
+    .schedule-grid { min-width: 900px; }
+    .month-grid { min-width: 800px; }
+}
+
+@media (max-width: 480px) {
+    .schedule-title-block .page-title { font-size: 20px; }
+    .schedule-grid { min-width: 900px; }
+    .month-grid { min-width: 800px; }
+}
+
+/* =========================================
+   КНОПКА ПЕЧАТИ
+   ========================================= */
+.schedule-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.btn-print {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #0A1F44;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+    flex-direction: row-reverse;
+}
+
+.btn-print:hover {
+    background: #1a3a5a;
+}
+
+/* Переключатель режима печати «Цвет / Ч/Б» — как переключатель вида */
+.print-mode-switch {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid #E5EBF0;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.print-mode-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.print-mode-label {
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64758C;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.print-mode-label:hover {
+    color: #0A1F44;
+}
+
+.print-mode-input:checked + .print-mode-label {
+    background: #00A3FF;
+    color: #fff;
+}
+
+.print-mode-input:focus-visible + .print-mode-label {
+    outline: 2px solid #00A3FF;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   ПЕЧАТЬ
+   ========================================= */
+/* Сетка на 7 дней широкая — печатаем альбомно на одном листе */
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+    header, footer, .header, .footer,
+    .site-header, .site-footer,
+    .main-header, .main-footer,
+    .top-bar, .top-bar-inner,
+    .nav-bar, .nav-bar-inner,
+    .main-nav,
+    .mobile-menu, .mobile-menu-overlay,
+    .menu-btn,
+    .no-print,
+    .schedule-header,
+    .schedule-actions,
+    .view-switcher,
+    .week-nav,
+    .mobile-scroll-hint,
+    .free-hour-cell,
+    .event-delete-btn {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000 !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Печатная версия — та же вёрстка и пропорции, что на экране,
+       только без цвета. Высоту часа НЕ трогаем (остаётся экранная 50px),
+       а масштабируем всю страницу целиком: сетка и блоки событий
+       сжимаются пропорционально, поэтому события не сплющиваются
+       относительно текста и влезают на альбомный лист.
+       Линии сетки заданы 2px, чтобы после масштаба не превращались
+       в субпиксели и не пропадали в предпросмотре печати */
+    .schedule-page {
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+        zoom: 0.64;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .schedule-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* В печати показываем, куда это расписание: площадка + период */
+    .print-schedule-meta {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 12px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .print-schedule-meta .print-venue {
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .print-schedule-meta .print-period {
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Обёртка и сетка — как на экране (padding, радиус, min-width,
+       колонки 80px + 7 дней); линии сетки серые, чтобы не утяжелять лист */
+    .schedule-grid-wrapper,
+    .month-grid-wrapper {
+        overflow: visible !important;
+        border: 2px solid #B0B8C2 !important;
+        box-shadow: none !important;
+        background: #fff !important;
+    }
+
+    .schedule-grid,
+    .month-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* Вид «День»: одна колонка на всю ширину, как на экране с узкого окна */
+    .schedule-page .schedule-grid.day-view .grid-header,
+    .schedule-page .schedule-grid.day-view .grid-row {
+        grid-template-columns: 80px 1fr !important;
+    }
+
+    .grid-header {
+        border-bottom: 2px solid #B0B8C2 !important;
+    }
+
+    .grid-row {
+        min-height: var(--hour-height) !important;
+        border-bottom: 2px solid #B0B8C2 !important;
+        overflow: visible !important;
+    }
+
+    .day-cell {
+        border-left: 2px solid #B0B8C2 !important;
+        /* Нижнюю границу даёт .grid-row — иначе двойная линия */
+        border-bottom: none !important;
+    }
+
+    /* Ч/Б режим (по умолчанию): всё перекрашивается в чёрно-белое.
+       В цветном режиме (body.print-color) эти правила не срабатывают,
+       и остаются экранные цвета событий */
+    body:not(.print-color) .schedule-page,
+    body:not(.print-color) .schedule-page * {
+        color: #000 !important;
+        background: #fff !important;
+        opacity: 1 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    /* Горизонтальные полосы в печати: каждый второй час чуть темнее.
+       print-color-adjust не даёт браузеру выбросить фоновую заливку */
+    .schedule-page .schedule-grid .grid-row:nth-child(even) .time-col,
+    .schedule-page .schedule-grid .grid-row:nth-child(even) .day-cell {
+        background: #F1F3F6 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .day-col-header {
+        border-left: 2px solid #B0B8C2 !important;
+    }
+
+    /* Блоки событий — с экранной геометрией (отступы, шрифты, padding).
+       ЧБ: тёмно-серая рамка на белом фоне. Цвет: родной цвет заливки,
+       рамка чуть темнее для контраста на бумаге */
+    body:not(.print-color) .schedule-page .event-block {
+        border: 2px solid #7C8798 !important;
+    }
+
+    body.print-color .schedule-page .event-block {
+        border: 1px solid rgba(0, 0, 0, 0.25) !important;
+    }
+
+    /* Событие на весь день — как на экране: без отступов, на всю высоту.
+       !important перекрывает и inline-высоту из разметки */
+    .schedule-page .event-block--all-day {
+        top: 0 !important;
+        height: calc(18 * var(--hour-height)) !important;
+        left: 0 !important;
+        right: 0 !important;
+    }
+
+    .month-day {
+        border-left: 2px solid #B0B8C2 !important;
+        /* Нижнюю границу даёт .month-week — иначе двойная линия */
+        border-bottom: none !important;
+    }
+    .month-day.other-month,
+    .month-day.today {
+        opacity: 1 !important;
+    }
+    /* Событие месяца: в ЧБ — серая рамка на белом, в цвете — родная заливка */
+    body:not(.print-color) .month-event {
+        border: 2px solid #7C8798 !important;
+    }
+
+    body.print-color .month-event {
+        border: 1px solid rgba(0, 0, 0, 0.25) !important;
+    }
+    .month-header {
+        border-bottom: 2px solid #B0B8C2 !important;
+    }
+    .month-week {
+        border-bottom: 2px solid #B0B8C2 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
